@@ -1,20 +1,22 @@
 "use client"
+import { confirmAccount } from '@/action/confirm-account'
 import { PinInput, PinInputField } from '@chakra-ui/pin-input'
 import { useState } from 'react'
+import { useFormState } from 'react-dom'
 
 export const ConfirmAccountForm = () => {
-
+    const [state, dispatch] = useFormState(confirmAccount,{
+        errors: [],
+    })
     const [token, setToken]= useState('')
 
     const handleChange = (token: string) =>{
         setToken(token)
-        console.log(token);
         
     }
 
     const handleComplete = () => {
-        console.log('llegaste al final');
-        
+        dispatch()
     }
 
   return (
