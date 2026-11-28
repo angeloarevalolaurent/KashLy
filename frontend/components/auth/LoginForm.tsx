@@ -1,10 +1,25 @@
 'use client'
 
+import { authenticate } from "@/action/authenticate-user-action"
+import { useEffect } from "react"
+import { useFormState } from "react-dom"
+
 export default function LoginForm() {
+
+    const [state, dispatch] = useFormState(authenticate,{
+        errors:[],
+    })
+
+
+    useEffect(()=>{
+        console.log(state);
+        
+    },[state])
 
     return (
         <>
             <form
+                action={dispatch}
                 className="mt-10 space-y-5 text-[#141B2D]"
                 noValidate
             >
