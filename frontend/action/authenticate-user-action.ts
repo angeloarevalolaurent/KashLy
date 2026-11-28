@@ -1,6 +1,8 @@
 "use server"
 
 import { ErrorResponseSchema, LoginSchema } from "@/src/schemas";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 type ActionStateType = {
     errors: {
@@ -51,8 +53,12 @@ export async function authenticate (prevState:ActionStateType ,formData: FormDat
         }
     }
 
+    cookies().set({
+        name: 'KashLy_TOOKEN',
+        value: json,
+        httpOnly: true,
+        path:'/'
+    })
 
-     return {
-        errors:{}
-    }
+    redirect('/admin')
 }
