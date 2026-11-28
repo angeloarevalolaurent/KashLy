@@ -1,9 +1,14 @@
 import { LoginSchema } from "@/src/schemas";
 
+type ActionStateType = {
+    errors: {
+        email?: string[],
+        password?: string[]
+    }
+}
 
 
-
-export async function authenticate (prevState:any ,formData: FormData){
+export async function authenticate (prevState:ActionStateType ,formData: FormData){
 
     const loginCredentials = {
         email: formData.get('email'),
@@ -14,8 +19,13 @@ export async function authenticate (prevState:any ,formData: FormData){
 
     if (!authenticate.success) {
         return{
-            errors: authenticate.error.issues.map(issue=> issue.message),
+            errors: authenticate.error.flatten().fieldErrors,
            
         }
+    }
+
+
+     return {
+        errors:{}
     }
 }
