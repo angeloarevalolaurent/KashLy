@@ -5,8 +5,9 @@ type ActionStateType = {
 }
 
 
-export async function confirmAccount (prevState: ActionStateType){
-    console.log('desde confirmAccount');
+export async function confirmAccount (token: string ,prevState: ActionStateType){
+     console.log('desde confirmAccount');
+    console.log(token);
     
     return{
         errors:[],
