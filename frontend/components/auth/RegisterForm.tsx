@@ -23,7 +23,7 @@ export default function RegisterForm() {
         if (state.success) {
             toast.success(state.success)
             ref.current?.reset()
-        //  router.push('/auth/confirm-account')
+            router.push('/auth/confirm-account')
         }
     },[state, router])
 
