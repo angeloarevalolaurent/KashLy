@@ -1,3 +1,5 @@
+"use server"
+
 import { LoginSchema } from "@/src/schemas";
 
 type ActionStateType = {
@@ -15,14 +17,31 @@ export async function authenticate (prevState:ActionStateType ,formData: FormDat
         password:formData.get('password')
     }
 
-    const authenticate = LoginSchema.safeParse(loginCredentials)
+    const auth = LoginSchema.safeParse(loginCredentials)
 
-    if (!authenticate.success) {
+    if (!auth.success) {
         return{
-            errors: authenticate.error.flatten().fieldErrors,
+            errors: auth.error.flatten().fieldErrors,
            
         }
     }
+
+    const url = `${process.env.API_URL}/auth/login`
+    const req = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type' : 'application/json'
+        }, 
+        body: JSON.stringify({
+            password: auth.data.password,
+            email: auth.data.email
+        })
+    })
+
+    const json = await req.json()    
+    console.log(req.ok);
+    console.log(json);
+
 
 
      return {
