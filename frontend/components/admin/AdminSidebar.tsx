@@ -1,0 +1,263 @@
+"use client";
+
+import { useEffect, type ComponentType, type SVGProps } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  HomeIcon,
+  WalletIcon,
+  ReceiptPercentIcon,
+  ChartBarIcon,
+  ClockIcon,
+  BellAlertIcon,
+  FlagIcon,
+  DocumentTextIcon,
+  UserIcon,
+  Cog6ToothIcon,
+  ArrowRightOnRectangleIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+
+type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>;
+
+interface NavItem {
+  name: string;
+  href: string;
+  icon: HeroIcon;
+  description?: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: string;
+  items: NavItem[];
+  variant?: "primary" | "secondary";
+}
+
+const navGroups: NavGroup[] = [
+  {
+    id: "finanzas",
+    label: "Finanzas",
+    variant: "primary",
+    items: [
+      {
+        name: "Dashboard",
+        href: "/admin",
+        icon: HomeIcon,
+        description: "Resumen general",
+      },
+      {
+        name: "Presupuestos",
+        href: "/admin/budgets",
+        icon: WalletIcon,
+        description: "Crear y gestionar",
+      },
+      {
+        name: "Gastos",
+        href: "/admin/expenses",
+        icon: ReceiptPercentIcon,
+        description: "Registrar movimientos",
+      },
+      {
+        name: "Estadísticas",
+        href: "/admin/statistics",
+        icon: ChartBarIcon,
+        description: "Gráficos y evolución",
+      },
+    ],
+  },
+  {
+    id: "productividad",
+    label: "Productividad",
+    variant: "primary",
+    items: [
+      {
+        name: "Recordatorios",
+        href: "/admin/reminders",
+        icon: BellAlertIcon,
+        description: "Fechas límite y vencimientos",
+      },
+      {
+        name: "Metas",
+        href: "/admin/goals",
+        icon: FlagIcon,
+        description: "Objetivos de ahorro y logros",
+      },
+      {
+        name: "Notas",
+        href: "/admin/notes",
+        icon: DocumentTextIcon,
+        description: "Apuntes y cotizaciones",
+      },
+    ],
+  },
+  {
+    id: "actividad",
+    label: "Actividad",
+    variant: "primary",
+    items: [
+      {
+        name: "Historial",
+        href: "/admin/history",
+        icon: ClockIcon,
+        description: "Registros y movimientos generales",
+      },
+    ],
+  },
+  {
+    id: "cuenta",
+    label: "Cuenta",
+    variant: "secondary",
+    items: [
+      {
+        name: "Mi perfil",
+        href: "/admin/profile",
+        icon: UserIcon,
+      },
+      {
+        name: "Configuración",
+        href: "/admin/settings",
+        icon: Cog6ToothIcon,
+      },
+    ],
+  },
+];
+
+interface AdminSidebarProps {
+  mobileOpen: boolean;
+  onCloseMobileMenu: () => void;
+}
+
+export default function AdminSidebar({mobileOpen,onCloseMobileMenu,}: AdminSidebarProps) {
+
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onCloseMobileMenu();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen, onCloseMobileMenu]);
+
+  const isRouteActive = (href: string) => {
+    if (href === "/admin") return pathname === "/admin";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const sidebarContent = (
+    <aside className="flex h-full w-64 flex-col justify-between bg-[#141B2D] px-3.5 py-5 text-white">
+      <div className="space-y-4">
+        {/* Cabecera móvil */}
+        <div className="flex items-center justify-between px-2 lg:hidden">
+          <span className="text-xs font-black tracking-wider text-slate-400 uppercase">
+            Navegación
+          </span>
+          <button
+            type="button"
+            onClick={onCloseMobileMenu}
+            aria-label="Cerrar menú lateral"
+            className="rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <XMarkIcon className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Grupos de navegación */}
+        {navGroups.map((group, index) => {
+          const isSecondary = group.variant === "secondary";
+
+          return (
+            <div key={group.id}>
+              {index > 0 && <div className="my-4 border-t border-white/10" />}
+
+              <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                {group.label}
+              </p>
+
+              <nav aria-label={`Menú de ${group.label.toLowerCase()}`} className="space-y-1">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isRouteActive(item.href);
+
+                  const linkClasses = isSecondary
+                    ? active
+                      ? "bg-white/10 font-bold text-[#F29D18]"
+                      : "font-semibold text-slate-300 hover:bg-white/5 hover:text-white"
+                    : active
+                      ? "bg-gradient-to-r from-[#47A329] to-[#38881e] font-bold text-white shadow-md shadow-[#47A329]/25"
+                      : "font-bold text-slate-300 hover:bg-white/5 hover:text-white";
+
+                  const iconClasses = isSecondary
+                    ? active
+                      ? "text-[#F29D18]"
+                      : "text-slate-400 group-hover:text-[#47A329]"
+                    : active
+                      ? "text-white"
+                      : "text-slate-400 group-hover:text-[#F29D18]";
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onCloseMobileMenu}
+                      aria-current={active ? "page" : undefined}
+                      title={item.description}
+                      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all ${linkClasses}`}
+                    >
+                      <Icon
+                        className={`h-5 w-5 shrink-0 transition-colors ${iconClasses}`}
+                      />
+                      <span className="truncate">{item.name}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Cerrar sesión */}
+      <div className="mt-6 border-t border-white/10 pt-4">
+        <Link
+          href="/auth/login"
+          onClick={onCloseMobileMenu}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-rose-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+        >
+          <ArrowRightOnRectangleIcon className="h-5 w-5 shrink-0" />
+          <span>Cerrar sesión</span>
+        </Link>
+      </div>
+    </aside>
+  );
+
+  return (
+    <>
+      {/* Sidebar fijo en escritorio */}
+      <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-[#1e293b]">
+        <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+          {sidebarContent}
+        </div>
+      </div>
+
+      {/* Drawer móvil */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-[#141B2D]/60 backdrop-blur-xs"
+            onClick={onCloseMobileMenu}
+          />
+          <div className="relative z-50 flex h-full w-64 max-w-[80vw]">
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
