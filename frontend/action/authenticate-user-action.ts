@@ -1,16 +1,17 @@
 "use server"
 
-import { LoginSchema } from "@/src/schemas";
+import { ErrorResponseSchema, LoginSchema } from "@/src/schemas";
 
 type ActionStateType = {
     errors: {
         email?: string[],
-        password?: string[]
+        password?: string[],
+        general?: string[]
     }
 }
 
 
-export async function authenticate (prevState:ActionStateType ,formData: FormData){
+export async function authenticate (prevState:ActionStateType ,formData: FormData): Promise<ActionStateType> {
 
     const loginCredentials = {
         email: formData.get('email'),
@@ -41,7 +42,14 @@ export async function authenticate (prevState:ActionStateType ,formData: FormDat
     const json = await req.json()    
     console.log(req.ok);
     console.log(json);
-
+    if (!req.ok) {
+        const {error} = ErrorResponseSchema.parse(json)
+        return{
+            errors: {
+                general: [error]
+            }
+        }
+    }
 
 
      return {

@@ -4,6 +4,7 @@ import { authenticate } from "@/action/authenticate-user-action"
 import { useEffect } from "react"
 import { useFormState } from "react-dom"
 import ErrorMessage from "../ui/ErrorMessage"
+import { toast } from "react-toastify"
 
 export default function LoginForm() {
 
@@ -13,7 +14,11 @@ export default function LoginForm() {
 
 
     useEffect(()=>{
-        console.log(state);
+        if (state.errors) {
+           state.errors.general?.forEach(error=>
+            toast.error(error)
+           )
+        }
         
     },[state])
 
