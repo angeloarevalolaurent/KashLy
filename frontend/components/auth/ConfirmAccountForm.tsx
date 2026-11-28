@@ -3,6 +3,7 @@ import { confirmAccount } from '@/action/confirm-account'
 import { PinInput, PinInputField } from '@chakra-ui/pin-input'
 import { useEffect, useState } from 'react'
 import { useFormState } from 'react-dom'
+import { toast } from 'react-toastify'
 
 export const ConfirmAccountForm = () => {
     const [isComplete, setIsComplete] = useState(false)
@@ -11,6 +12,7 @@ export const ConfirmAccountForm = () => {
     const confirmAccountWithToken  = confirmAccount.bind(null, token)
     const [state, dispatch] = useFormState(confirmAccountWithToken ,{
         errors: [],
+        success:''
     })
 
 
@@ -20,7 +22,9 @@ export const ConfirmAccountForm = () => {
         }
     },[isComplete])
 
+    
     const handleChange = (token: string) =>{
+        setIsComplete(false)
         setToken(token)
         
     }

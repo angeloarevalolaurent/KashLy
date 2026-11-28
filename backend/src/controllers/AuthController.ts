@@ -47,7 +47,7 @@ export class AuthController {
            const user = await User.findOne({where:{token}})
 
            if (!user) {
-            const error = new Error('Token no válido')
+            const error = new Error('Código no válido')
             return res.status(401).json({error: error.message})
            }
 
@@ -55,7 +55,7 @@ export class AuthController {
            user.token= null
 
            await user.save()
-           res.send('Cuenta confirmada correctamente')
+           res.json('Cuenta confirmada correctamente')
 
 
         } catch (error) {
