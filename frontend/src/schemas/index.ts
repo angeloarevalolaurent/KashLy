@@ -39,7 +39,11 @@ export const LoginSchema = z.object({
 })
 
 
-
+export const UserSchema = z.object({
+        id: z.number(),
+        name: z.string(),
+        email: z.string().email()
+})
 
 export const ErrorResponseSchema = z.object({
         error: z.string()

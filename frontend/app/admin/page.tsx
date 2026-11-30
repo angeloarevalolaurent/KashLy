@@ -2,7 +2,10 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/solid";
 
 
+
 export default function AdminDashboardPage() {
+
+ 
 
   return (
     <div className="space-y-8">

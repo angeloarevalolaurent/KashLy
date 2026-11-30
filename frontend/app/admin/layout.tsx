@@ -6,7 +6,7 @@ import { verifySession } from "@/src/auth/dal";
 
 export default async function AdminLayout({children,}: Readonly<{children: React.ReactNode;}>) {
   
-    await verifySession()
+    const {user} = await verifySession()
 
     return (
     <>
