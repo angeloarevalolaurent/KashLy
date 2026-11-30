@@ -1,12 +1,37 @@
+
+import { validateToken } from "@/action/validate-token";
 import { PinInput, PinInputField } from "@chakra-ui/pin-input";
+import { useEffect, useState } from "react";
+import { useFormState } from "react-dom";
+
 
 export default function ValidateTokenForm() {
-  const handleChange = (token: string) => {
 
+  
+    const [token, setToken] = useState('')
+    const [isComplete, setIsComplete] = useState(false)
+
+    const validateTokenInput = validateToken.bind(null, token)
+    const [state, dispatch] = useFormState(validateTokenInput,{
+        errors: [],
+        success: ''
+    })
+
+
+    useEffect(()=>{
+        if (isComplete) {
+            dispatch()
+        }
+    },[isComplete])
+
+  const handleChange = (token: string) => {
+    setIsComplete(false)
+    setToken(token)
   }
 
   const handleComplete = () => {
   
+    setIsComplete(true)
   }
 
   const fieldStyles =
@@ -21,7 +46,7 @@ export default function ValidateTokenForm() {
 
       <div className="flex items-center justify-center gap-2 sm:gap-3.5">
         <PinInput
-          value={''}
+          value={token}
           onChange={handleChange}
           onComplete={handleComplete}
         >
