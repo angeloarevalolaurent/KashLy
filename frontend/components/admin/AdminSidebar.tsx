@@ -17,6 +17,8 @@ import {
   ArrowRightOnRectangleIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import { User } from "@/src/schemas";
+import { logout } from "@/action/logout-user-action";
 
 type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -126,9 +128,10 @@ const navGroups: NavGroup[] = [
 interface AdminSidebarProps {
   mobileOpen: boolean;
   onCloseMobileMenu: () => void;
+  user:User
 }
 
-export default function AdminSidebar({mobileOpen,onCloseMobileMenu,}: AdminSidebarProps) {
+export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminSidebarProps) {
 
   const pathname = usePathname();
 
@@ -223,16 +226,16 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,}: AdminSideb
         })}
       </div>
 
-      {/* Cerrar sesión */}
+     {/* Cerrar sesión */}
       <div className="mt-6 border-t border-white/10 pt-4">
-        <Link
-          href="/auth/login"
-          onClick={onCloseMobileMenu}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-rose-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+        <button
+          type="button"
+          onClick={async () =>  await logout() }
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-rose-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
         >
           <ArrowRightOnRectangleIcon className="h-5 w-5 shrink-0" />
           <span>Cerrar sesión</span>
-        </Link>
+        </button>
       </div>
     </aside>
   );

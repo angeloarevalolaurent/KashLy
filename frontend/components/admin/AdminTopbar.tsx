@@ -15,6 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
 import Logo from "@/components/ui/Logo";
 import { User } from "@/src/schemas";
+import { logout } from "@/action/logout-user-action";
 
 const routeLabels: Record<string, string> = {
   "/admin": "Dashboard",
@@ -237,16 +238,16 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
                   </Link>
                 </div>
 
-                <div className="mt-1 border-t border-slate-100 pt-1">
-                  <Link
-                    href="/auth/login"
-                    onClick={() => setProfileMenuOpen(false)}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-bold text-rose-600 transition-colors hover:bg-rose-50"
-                  >
-                    <ArrowRightOnRectangleIcon className="h-4 w-4" />
-                    Cerrar sesión
-                  </Link>
-                </div>
+                  <div className="mt-1 border-t border-slate-100 pt-1">
+                    <button
+                      type="button"
+                      onClick={async () => await logout()}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-bold text-rose-600 transition-colors hover:bg-rose-50"
+                    >
+                      <ArrowRightOnRectangleIcon className="h-4 w-4" />
+                      <span>Cerrar sesión</span>
+                    </button>
+                  </div>
               </div>
             )}
           </div>
