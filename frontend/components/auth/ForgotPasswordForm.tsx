@@ -1,8 +1,28 @@
 'use client'
 
+import { forgotPassword } from "@/action/forgot-password-action"
+import { useEffect } from "react"
+import { useFormState } from "react-dom"
+import { toast } from "react-toastify"
+
 export default function ForgotPasswordForm() {
+
+    const [state, dispatch] = useFormState(forgotPassword, {
+       errors: [],
+       success: '' 
+    })
+
+    useEffect(()=>{
+        if (state.errors) {
+            state.errors.forEach(error => {
+                toast.error(error)
+            })
+        }
+    },[state])
+
   return (
     <form
+      action={dispatch}
       className="mt-10 space-y-5 text-[#141B2D]"
       noValidate
     >

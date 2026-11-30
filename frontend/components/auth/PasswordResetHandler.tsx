@@ -8,7 +8,7 @@ import ResetPasswordForm from "./ResetPasswordForm"
 
 export default function PasswordResetHandler() {
 
-    const [isValidToken, setIsValidToken] = useState(true)
+    const [isValidToken, setIsValidToken] = useState(false)
 
   return (
    <>
