@@ -1,12 +1,16 @@
 
 import { validateToken } from "@/action/validate-token";
 import { PinInput, PinInputField } from "@chakra-ui/pin-input";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Dispatch, SetStateAction } from "react";
 import { useFormState } from "react-dom";
 import { toast } from "react-toastify";
 
 
-export default function ValidateTokenForm() {
+type ValidateTokenFormProps ={
+  setIsValidToken: Dispatch<SetStateAction<boolean>>
+}
+
+export default function ValidateTokenForm({setIsValidToken}:ValidateTokenFormProps) {
 
   
     const [token, setToken] = useState('')
@@ -30,6 +34,10 @@ export default function ValidateTokenForm() {
             state.errors.forEach(error=>{
                 toast.error(error)
             })
+        }
+        if (state.success) {
+            toast.success(state.success)
+            setIsValidToken(true)
         }
     },[state])
 
