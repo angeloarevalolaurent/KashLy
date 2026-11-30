@@ -10,7 +10,11 @@ export default async function AdminLayout({children,}: Readonly<{children: React
 
     return (
     <>
-      <AdminShell>{children}</AdminShell>
+      <AdminShell
+          user={user}
+        >
+          {children}
+      </AdminShell>
 
       <ToastNotification />
 

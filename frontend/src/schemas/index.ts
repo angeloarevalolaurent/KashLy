@@ -45,6 +45,8 @@ export const UserSchema = z.object({
         email: z.string().email()
 })
 
+export type User = z.infer<typeof UserSchema>;
+
 export const ErrorResponseSchema = z.object({
         error: z.string()
 })

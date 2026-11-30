@@ -14,6 +14,7 @@ import {
   Bars3Icon,
 } from "@heroicons/react/24/outline";
 import Logo from "@/components/ui/Logo";
+import { User } from "@/src/schemas";
 
 const routeLabels: Record<string, string> = {
   "/admin": "Dashboard",
@@ -27,15 +28,10 @@ const routeLabels: Record<string, string> = {
 
 interface AdminTopbarProps {
   onOpenMobileMenu: () => void;
-  userName?: string;
-  userEmail?: string;
+  user: User
 }
 
-export default function AdminTopbar({
-  onOpenMobileMenu,
-  userName = "Ángelo Arévalo",
-  userEmail = "angelo@kashly.app",
-}: AdminTopbarProps) {
+export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
   const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -71,7 +67,7 @@ export default function AdminTopbar({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const initials = userName
+  const initials = user.name
     .split(" ")
     .map((part) => part[0])
     .slice(0, 2)
@@ -202,7 +198,7 @@ export default function AdminTopbar({
               </span>
               <div className="hidden sm:block">
                 <p className="text-xs font-extrabold text-[#141B2D] leading-tight">
-                  {userName}
+                  {user.name}
                 </p>
                 <p className="text-[11px] font-medium text-slate-500 leading-tight">
                   Cuenta activa
@@ -215,10 +211,10 @@ export default function AdminTopbar({
               <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
                 <div className="border-b border-slate-100 px-3 py-2.5">
                   <p className="text-xs font-black text-[#141B2D]">
-                    {userName}
+                    {user.name}
                   </p>
                   <p className="truncate text-[11px] text-slate-500">
-                    {userEmail}
+                    {user.email}
                   </p>
                 </div>
 

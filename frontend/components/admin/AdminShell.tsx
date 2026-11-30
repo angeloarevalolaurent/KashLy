@@ -3,17 +3,21 @@
 import { useState } from "react";
 import AdminTopbar from "@/components/admin/AdminTopbar";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import { User } from "@/src/schemas";
 
-export default function AdminShell({
-  children,
-}: {
+interface AdminShellProps {
   children: React.ReactNode;
-}) {
+  user: User;
+}
+export default function AdminShell({ children, user}: AdminShellProps) {
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#141B2D]">
-      <AdminTopbar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+      <AdminTopbar onOpenMobileMenu={() => setMobileMenuOpen(true)} 
+          user={user}
+        />
 
       <div className="flex min-h-[calc(100vh-4rem)]">
         <AdminSidebar
