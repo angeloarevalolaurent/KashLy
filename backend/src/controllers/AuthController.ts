@@ -127,7 +127,7 @@ export class AuthController {
                 return res.status(404).json({error: error.message})
             }
 
-            res.send('Token válido, Define tu nueva constraseña')
+            res.json('Token válido, Define tu nueva constraseña')
 
         } catch (error) {
             res.status(500).json({ error: 'Error al crear la cuenta' });
@@ -153,7 +153,7 @@ export class AuthController {
             user.token = null
             await user.save()
 
-            res.send('Tu contraseña se modificó correctamente')
+            res.json('Tu contraseña se modificó correctamente')
 
         } catch (error) {
             res.status(500).json({

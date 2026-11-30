@@ -3,6 +3,7 @@ import { validateToken } from "@/action/validate-token";
 import { PinInput, PinInputField } from "@chakra-ui/pin-input";
 import { useEffect, useState } from "react";
 import { useFormState } from "react-dom";
+import { toast } from "react-toastify";
 
 
 export default function ValidateTokenForm() {
@@ -23,6 +24,14 @@ export default function ValidateTokenForm() {
             dispatch()
         }
     },[isComplete])
+
+    useEffect(()=> {
+        if (state.errors) {
+            state.errors.forEach(error=>{
+                toast.error(error)
+            })
+        }
+    },[state])
 
   const handleChange = (token: string) => {
     setIsComplete(false)
