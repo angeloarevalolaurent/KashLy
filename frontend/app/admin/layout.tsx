@@ -1,10 +1,13 @@
 import AdminShell from "@/components/admin/AdminShell"
 import SocialLinks from "@/components/footer/SocialLinks";
 import ToastNotification from "@/components/ui/ToastNotification";
+import { verifySession } from "@/src/auth/dal";
 
 
 export default async function AdminLayout({children,}: Readonly<{children: React.ReactNode;}>) {
   
+    await verifySession()
+
     return (
     <>
       <AdminShell>{children}</AdminShell>

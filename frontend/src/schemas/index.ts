@@ -38,6 +38,9 @@ export const LoginSchema = z.object({
                 .min(1, {message: 'El Password no puede ir vacio'})
 })
 
+
+
+
 export const ErrorResponseSchema = z.object({
         error: z.string()
 })
