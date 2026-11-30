@@ -1,6 +1,31 @@
+
+import { resetPassword } from "@/action/reset-password-action"
+import { useEffect } from "react"
+import { useFormState } from "react-dom"
+import { toast } from "react-toastify"
+
+
 export default function ResetPasswordForm() {
+
+    const [state, dispatch] = useFormState(resetPassword, {
+        errors: [],
+        success: ''
+    })
+
+    useEffect(()=> {
+        if (state.errors) {
+            state.errors.forEach(error=>{
+                toast.error(error)
+            })
+        }
+        if (state.success) {
+            toast.success(state.success)
+        }
+    },[state])
+
   return (
     <form
+      action={dispatch}
       className="mt-10 space-y-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8"
       noValidate
     >
