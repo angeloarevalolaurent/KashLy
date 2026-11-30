@@ -20,7 +20,7 @@ export async function forgotPassword(prevState: ActionStateType, formData: FormD
     }
 
 
-        const url = `${process.env.API_URL}/auth/forgot-password`
+    const url = `${process.env.API_URL}/auth/forgot-password`
     const req = await fetch(url, {
         method: 'POST',
         headers: {

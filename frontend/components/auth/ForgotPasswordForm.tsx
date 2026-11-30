@@ -1,12 +1,13 @@
 'use client'
 
 import { forgotPassword } from "@/action/forgot-password-action"
+import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { useFormState } from "react-dom"
 import { toast } from "react-toastify"
 
 export default function ForgotPasswordForm() {
-
+    const router = useRouter()
     const [state, dispatch] = useFormState(forgotPassword, {
        errors: [],
        success: '' 
@@ -20,6 +21,7 @@ export default function ForgotPasswordForm() {
         }
         if (state.success) {
             toast.success(state.success)
+            router.push('/auth/new-password')
         }
     },[state])
 

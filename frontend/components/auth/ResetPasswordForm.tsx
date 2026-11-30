@@ -1,4 +1,4 @@
-
+import { useRouter } from "next/navigation"
 import { resetPassword } from "@/action/reset-password-action"
 import { useEffect } from "react"
 import { useFormState } from "react-dom"
@@ -6,6 +6,7 @@ import { toast } from "react-toastify"
 
 
 export default function ResetPasswordForm({token}: {token: string}) {
+    const router = useRouter()
 
     const resetPasswordWithToken = resetPassword.bind(null, token)
     const [state, dispatch] = useFormState(resetPasswordWithToken, {
@@ -20,7 +21,14 @@ export default function ResetPasswordForm({token}: {token: string}) {
             })
         }
         if (state.success) {
-            toast.success(state.success)
+           toast.success(state.success,{
+            onClose: () => {
+              router.push('/auth/login')
+            },
+            onClick: () => {
+              router.push('/auth/login')
+            },
+          })
         }
     },[state])
 
