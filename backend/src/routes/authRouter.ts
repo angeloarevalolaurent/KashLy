@@ -13,11 +13,23 @@ router.post('/create-account',
     body('name')
         .notEmpty().withMessage('El nombre no puede ir vacio'),
     body('password')
-        .isLength({min:8}).withMessage('El password es muy corto, mínimo 8 caracteres'),
+        .isLength({ min: 8 }).withMessage('El password es muy corto, mínimo 8 caracteres'),
     body('email')
+        .optional({ values: 'falsy' })
         .isEmail().withMessage('E-mail no válido'),
+    body('phone')
+        .optional({ values: 'falsy' })
+        .matches(/^\+[1-9]\d{7,14}$/)
+        .withMessage('Número de teléfono no válido, incluye el código de país (ej. +51987654321)'),
+    body().custom((_, { req }) => {
+        if (!req.body.email && !req.body.phone) {
+            throw new Error('Debes proporcionar un correo electrónico o un número de teléfono')
+        }
+        return true
+    }),
     handleInputError,
-    AuthController.createAccount)
+    AuthController.createAccount
+)
 
 
 router.post('/confirm-account',

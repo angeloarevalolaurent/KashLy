@@ -9,30 +9,52 @@ import { generateJWT } from "../utils/jwt";
 export class AuthController {
 
     static createAccount = async (req: Request, res: Response) => {
-        const { email, password } = req.body;
+        const { email,phone ,password } = req.body;
 
+        const normaliedEmail = email ? email.toLowerCase().trim() : null
+        const normaliedPhone = phone ? phone.replace(/[\s()-]/g, '').trim()  : null
         try {
-            const userExists = await User.findOne({ where: { email } });
-            if (userExists) {
-            res.status(409).json({ error: "Un usuario con ese email ya está registrado" });
-            return;
+           
+            if (normaliedEmail) {
+                 const userEmailExits = await User.findOne({where:{email: normaliedEmail}})
+                if (userEmailExits) {
+                    res.status(409).json({ error: "Un usuario con ese email ya está registrado" });
+                     return;
+                }
             }
 
-            const user = new User(req.body);
+            if (normaliedPhone) {
+                const userPhoneExits = await User.findOne({where:{phone: normaliedPhone}})
+                if (userPhoneExits) {
+                    res.status(409).json({ error: "Un usuario con ese numero de telefóno ya está registrado" });
+                    return;
+                }
+            }
+
+
+            const user = new User({
+                name: req.body.name,
+                email: normaliedEmail,
+                phone: normaliedPhone
+            });
             user.password = await hashPassword(password);
             user.token = generateToken();
             await user.save();
 
-            try {
-            await AuthEmail.sendConfirmationEmail({
-                name: user.name,
-                email: user.email,
-                token: user.token,
-            });
-            } catch (emailError) {
-            console.error("No se pudo enviar el correo de confirmación:", emailError);
+            if (user.email) {
+                try {
+                    await AuthEmail.sendConfirmationEmail({
+                        name: user.name,
+                        email: user.email,
+                        token: user.token,
+                    });
+                    } catch (emailError) {
+                    console.error("No se pudo enviar el correo de confirmación:", emailError);
+                }
             }
+            // Aquí irá tu envío de confirmación por WhatsApp usando user.phone y user.token
 
+            
             res.status(201).json("Cuenta Creada Correctamente");
         } catch (error) {
             console.error("Detalle del error en createAccount:", error);
