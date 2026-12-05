@@ -203,7 +203,8 @@ export class AuthController {
             res.json('Token válido, Define tu nueva constraseña')
 
         } catch (error) {
-            res.status(500).json({ error: 'Error al crear la cuenta' });
+            console.error('Detalle del error en validateToken:', error)
+             return res.status(500).json({ error: 'Hubo un error' })
         }
     }
 
@@ -240,34 +241,49 @@ export class AuthController {
     }
 
     static updateCurrentUserPassword = async (req: Request, res: Response) => {
-        const {current_password, password} = req.body
-        const {id} = req.user
-        
+    const { current_password, password } = req.body
+    const { id } = req.user
+
+    try {
         const user = await User.findByPk(id)
-        const isPasswordCorrect = await checkPassword(current_password, user.password)
-        if (!isPasswordCorrect) {
-            const error = new Error('El password actual es incorrecto')
-            return res.status(401).json({error: error.message})
+        if (!user) {
+            return res.status(404).json({ error: 'Usuario no encontrado' })
         }
 
+        const isPasswordCorrect = await checkPassword(current_password, user.password)
+        if (!isPasswordCorrect) {
+            return res.status(401).json({ error: 'El password actual es incorrecto' })
+        }
 
         user.password = await hashPassword(password)
         await user.save()
-        res.json('El password se modificó correctamente')
-    }
 
-    static checkPassword = async (req: Request, res: Response) => {
-        const {password} = req.body
-        const {id} = req.user
-        
+        return res.json('El password se modificó correctamente')
+    } catch (error) {
+        console.error('Detalle del error en updateCurrentUserPassword:', error)
+        return res.status(500).json({ error: 'Hubo un error' })
+    }
+}
+
+static checkPassword = async (req: Request, res: Response) => {
+    const { password } = req.body
+    const { id } = req.user
+
+    try {
         const user = await User.findByPk(id)
-        const isPasswordCorrect = await checkPassword(password, user.password)
-        if (!isPasswordCorrect) {
-            const error = new Error('El password actual es incorrecto')
-            return res.status(401).json({error: error.message})
+        if (!user) {
+            return res.status(404).json({ error: 'Usuario no encontrado' })
         }
 
-        res.json('Password Correcto')
-        
+        const isPasswordCorrect = await checkPassword(password, user.password)
+        if (!isPasswordCorrect) {
+            return res.status(401).json({ error: 'El password es incorrecto' })
+        }
+
+        return res.json('Password Correcto')
+    } catch (error) {
+        console.error('Detalle del error en checkPassword:', error)
+        return res.status(500).json({ error: 'Hubo un error' })
     }
+}
 }

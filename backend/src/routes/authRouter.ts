@@ -80,23 +80,21 @@ router.post('/forgot-password',
 
 
 router.post('/validate-token',
-     body('token')
-        .notEmpty().withMessage('El token no puede ir vacio'),
+    body('token')
+        .trim()
+        .notEmpty().withMessage('El token no puede ir vacío')
+        .isLength({ min: 6, max: 6 }).withMessage('Token no válido'),
     handleInputError,
     AuthController.validateToken
 )
 
 router.post('/reset-password/:token',
     param('token')
-        .notEmpty()
-        .isNumeric()
-        .isLength({ min: 6, max:6 })
-        .withMessage('Token no válido'),
-
+        .notEmpty().withMessage('El token no puede ir vacío')
+        .isNumeric().withMessage('El token debe ser numérico')
+        .isLength({ min: 6, max: 6 }).withMessage('Token no válido'),
     body('password')
-        .isLength({ min: 8 })
-        .withMessage('La contraseña debe tener al menos 8 caracteres'),
-
+        .isLength({ min: 8 }).withMessage('La contraseña debe tener al menos 8 caracteres'),
     handleInputError,
     AuthController.resetPasswordWithToken
 )
