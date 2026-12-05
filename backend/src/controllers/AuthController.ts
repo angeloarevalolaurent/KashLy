@@ -88,33 +88,50 @@ export class AuthController {
 
     static login = async(req:Request, res: Response) => {
         
-        const {email, password} = req.body
-        const user = await User.findOne({where:{email}})
+        const {email, phone, password} = req.body
 
-        if (!user) {
-            const error = new Error('Usuario no encontrado')
-            return res.status(401).json({error: error.message})
+        const normalizedEmail = email ? email.toLowerCase().trim() : null
+        const normalizedPhone = phone ? phone.replace(/[\s()-]/g, '').trim() : null
+
+        try {
+            if (!normalizedEmail && !normalizedPhone) {
+                const error = new Error('Debes proporcionar un correo electrónico o un número de teléfono')
+                return res.status(400).json({ error: error.message })
+            }
+
+
+            const whereClause = normalizedEmail 
+                ? {email: normalizedEmail}
+                : {phone: normalizedPhone}
+
+            const user = await User.findOne({where: whereClause})
+            if (!user) {
+                const error = new Error('Usuario no encontrado')
+                return res.status(401).json({error: error.message})
+            }
+
+            if (!user.confirmed) {
+                const error = new Error('La cuenta no ha sido confirmada')
+                return res.status(403).json({error: error.message})
+            }
+
+
+            const isPasswordCorrect = await checkPassword(password, user.password)
+            if (!isPasswordCorrect) {
+                const error = new Error('Password Incorrecto')
+                return res.status(401).json({
+                    error: error.message
+                })
+            }
+
+            const token = generateJWT(user.id)
+            res.json(token)
+        } catch (error) {
+            console.error('Detalle del error en login:', error)
+             res.status(500).json({ error: 'Hubo un error' })
         }
 
-         if (!user.confirmed) {
-            const error = new Error('La cuenta no ha sido confirmada')
-            return res.status(403).json({error: error.message})
-        }
-
-
-        const isPasswordCorrect = await checkPassword(password, user.password)
-        if (!isPasswordCorrect) {
-            const error = new Error('Password Incorrecto')
-
-            return res.status(401).json({
-                error: error.message
-            })
-        }
-
-      
-
-        const token = generateJWT(user.id)
-        res.json(token)
+        
     }
 
      static forgotPassword = async(req:Request, res: Response) => {

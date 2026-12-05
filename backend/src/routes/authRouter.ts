@@ -34,18 +34,28 @@ router.post('/create-account',
 
 router.post('/confirm-account',
     body('token')
-        .notEmpty()
-        .isLength({min: 6, max: 6})
-        .withMessage('El token no válido'),
+        .notEmpty().withMessage('El token no puede ir vacío')
+        .isLength({ min: 6, max: 6 }).withMessage('El token debe tener 6 caracteres'),
     handleInputError,
     AuthController.confirmAccount
 )
 
 router.post('/login',
     body('email')
+        .optional({ values: 'falsy' })
         .isEmail().withMessage('E-mail no válido'),
+    body('phone')
+        .optional({ values: 'falsy' })
+        .matches(/^\+[1-9]\d{7,14}$/)
+        .withMessage('Número de teléfono no válido, incluye el código de país (ej. +51987654321)'),
     body('password')
         .notEmpty().withMessage('El password no puede ir vacio'),
+    body().custom((_, { req }) => {
+        if (!req.body.email && !req.body.phone) {
+            throw new Error('Debes proporcionar un correo electrónico o un número de teléfono')
+        }
+        return true
+    }),
     handleInputError,
     AuthController.login
 )
