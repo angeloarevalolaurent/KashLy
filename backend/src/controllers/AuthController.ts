@@ -134,26 +134,60 @@ export class AuthController {
         
     }
 
-     static forgotPassword = async(req:Request, res: Response) => {
-        
-       const {email} = req.body
-       const user = await User.findOne({where:{email}})
+    static forgotPassword = async (req: Request, res: Response) => {
+        const { email, phone } = req.body
 
-       if (!user) {
-        const error = new Error('Usuario no encontrado')
-        return res.status(404).json({error: error.message})
-       }
+        const normalizedEmail = email ? email.toLowerCase().trim() : null
+        const normalizedPhone = phone ? phone.replace(/[\s()-]/g, '').trim() : null
 
-       user.token = generateToken()
-       await user.save()
-        AuthEmail.sendPasswordResetToken({
-            email:user.email,
-            name:user.name,
-            token: user.token
-        })
+        try {
+            if (!normalizedEmail && !normalizedPhone) {
+                const error = new Error('Debes proporcionar un correo electrónico o un número de teléfono')
+                return res.status(400).json({ error: error.message })
+            }
 
-        res.json('Revisa tu email para instrucciones')
-    }
+            const whereClause = normalizedEmail
+                ? { email: normalizedEmail }
+                : { phone: normalizedPhone }
+
+            const user = await User.findOne({ where: whereClause })
+
+            if (!user) {
+                const error = new Error('Usuario no encontrado')
+                return res.status(404).json({ error: error.message })
+            }
+
+            user.token = generateToken()
+            await user.save()
+
+            if (normalizedEmail && user.email) {
+                try {
+                    await AuthEmail.sendPasswordResetToken({
+                        email: user.email,
+                        name: user.name,
+                        token: user.token
+                    })
+                } catch (emailError) {
+                    console.error('No se pudo enviar el correo de restablecimiento:', emailError)
+                }
+                return res.json('Revisa tu email para instrucciones')
+            }
+
+            if (user.phone) {
+                try {
+                    // Aquí irá tu envío de restablecimiento por WhatsApp usando user.phone y user.token
+                } catch (whatsappError) {
+                    console.error('No se pudo enviar el WhatsApp de restablecimiento:', whatsappError)
+                }
+                return res.json('Revisa tu WhatsApp para instrucciones')
+            }
+
+            return res.status(400).json({ error: 'No hay un canal de contacto disponible para este usuario' })
+        } catch (error) {
+            console.error('Detalle del error en forgotPassword:', error)
+            return res.status(500).json({ error: 'Hubo un error' })
+        }
+}
 
     static validateToken = async (req: Request, res: Response) => {
         try{

@@ -62,7 +62,18 @@ router.post('/login',
 
 router.post('/forgot-password',
     body('email')
-    .isEmail().withMessage('E-mail no válido'),
+        .optional({ values: 'falsy' })
+        .isEmail().withMessage('E-mail no válido'),
+    body('phone')
+        .optional({ values: 'falsy' })
+        .matches(/^\+[1-9]\d{7,14}$/)
+        .withMessage('Número de teléfono no válido, incluye el código de país (ej. +51987654321)'),
+    body().custom((_, { req }) => {
+        if (!req.body.email && !req.body.phone) {
+            throw new Error('Debes proporcionar un correo electrónico o un número de teléfono')
+        }
+        return true
+    }),
     handleInputError,
     AuthController.forgotPassword
 )
