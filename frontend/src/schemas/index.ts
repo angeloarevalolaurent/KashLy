@@ -1,10 +1,18 @@
-import {z} from 'zod'
+import { z } from "zod"
+
+const e164PhoneRegex = /^\+[1-9]\d{7,14}$/
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const RegisterSchema = z.object({
     email: z.string()
         .trim()
-        .min(1, { message: "El correo electrónico es obligatorio" })
-        .email({ message: "Ingresa un correo electrónico válido" }),
+        .optional()
+        .or(z.literal("")),
+
+    phone: z.string()
+        .trim()
+        .optional()
+        .or(z.literal("")),
 
     name: z.string()
         .trim()
@@ -17,12 +25,40 @@ export const RegisterSchema = z.object({
 
     password_confirmation: z.string()
         .min(1, { message: "Debes confirmar tu contraseña" }),
-
-}).refine((data) => data.password === data.password_confirmation, {
-    message: "Las contraseñas no coinciden",
-    path: ["password_confirmation"]
 })
+.refine((data) => data.password === data.password_confirmation, {
+    message: "Las contraseñas no coinciden",
+    path: ["password_confirmation"],
+})
+.superRefine((data, ctx) => {
+    const cleanEmail = data.email?.trim() ?? ""
+    const cleanPhone = data.phone?.trim() ?? ""
 
+    if (!cleanEmail && !cleanPhone) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "El teléfono no puede ir vacío, coloca un número",
+            path: ["phone"],
+        })
+        return
+    }
+
+    if (cleanEmail && !emailRegex.test(cleanEmail)) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "El email no es válido, coloca un email",
+            path: ["email"],
+        })
+    }
+
+    if (cleanPhone && !e164PhoneRegex.test(cleanPhone)) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Número de teléfono no válido, incluye el código de país (ej. +51987654321)",
+            path: ["phone"],
+        })
+    }
+})
 
 export const TokenSchema = z.string({ message: 'Token no válido' })
         .length(6, { message: 'Token no válido' })
