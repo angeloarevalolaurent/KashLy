@@ -134,10 +134,53 @@ export type User = z.infer<typeof UserSchema>;
 
 
 
-export const ForgotPasswordSchema = z.object({
-    email: z.string()   
-            .min(1, {message: 'El Email es Obligatorio'})
-            .email( {message: 'Email no válido'}),
+export const ForgotPasswordSchema = z
+    .object({
+        channel: z.enum(['phone', 'email']).optional(),
+        phone: z
+            .string()
+            .trim()
+            .transform(normalizePhone)
+            .optional()
+            .or(z.literal('')),
+        email: z
+            .string()
+            .trim()
+            .toLowerCase()
+            .optional()
+            .or(z.literal('')),
+    })
+    .superRefine((data, ctx) => {
+        const hasPhone = Boolean(data.phone)
+        const hasEmail = Boolean(data.email)
+
+        if (!hasPhone && !hasEmail) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: [data.channel === 'email' ? 'email' : 'phone'],
+                message:
+                    data.channel === 'email'
+                        ? 'El Email es obligatorio'
+                        : 'El Teléfono es obligatorio',
+            })
+            return
+        }
+
+        if (hasPhone && !/^\+[1-9]\d{6,14}$/.test(data.phone!)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['phone'],
+                message: 'Teléfono no válido',
+            })
+        }
+
+        if (hasEmail && !z.string().email().safeParse(data.email).success) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['email'],
+                message: 'Email no válido',
+            })
+        }
     })
 
 

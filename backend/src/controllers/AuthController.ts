@@ -187,7 +187,7 @@ export class AuthController {
             console.error('Detalle del error en forgotPassword:', error)
             return res.status(500).json({ error: 'Hubo un error' })
         }
-}
+    }
 
     static validateToken = async (req: Request, res: Response) => {
         try{
@@ -263,27 +263,27 @@ export class AuthController {
         console.error('Detalle del error en updateCurrentUserPassword:', error)
         return res.status(500).json({ error: 'Hubo un error' })
     }
-}
-
-static checkPassword = async (req: Request, res: Response) => {
-    const { password } = req.body
-    const { id } = req.user
-
-    try {
-        const user = await User.findByPk(id)
-        if (!user) {
-            return res.status(404).json({ error: 'Usuario no encontrado' })
-        }
-
-        const isPasswordCorrect = await checkPassword(password, user.password)
-        if (!isPasswordCorrect) {
-            return res.status(401).json({ error: 'El password es incorrecto' })
-        }
-
-        return res.json('Password Correcto')
-    } catch (error) {
-        console.error('Detalle del error en checkPassword:', error)
-        return res.status(500).json({ error: 'Hubo un error' })
     }
-}
+
+    static checkPassword = async (req: Request, res: Response) => {
+        const { password } = req.body
+        const { id } = req.user
+
+        try {
+            const user = await User.findByPk(id)
+            if (!user) {
+                return res.status(404).json({ error: 'Usuario no encontrado' })
+            }
+
+            const isPasswordCorrect = await checkPassword(password, user.password)
+            if (!isPasswordCorrect) {
+                return res.status(401).json({ error: 'El password es incorrecto' })
+            }
+
+            return res.json('Password Correcto')
+        } catch (error) {
+            console.error('Detalle del error en checkPassword:', error)
+            return res.status(500).json({ error: 'Hubo un error' })
+        }
+    }
 }

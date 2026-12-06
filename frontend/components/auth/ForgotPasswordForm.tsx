@@ -1,58 +1,129 @@
 'use client'
 
 import { forgotPassword } from "@/action/forgot-password-action"
-import { useRouter } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useFormState } from "react-dom"
+import ErrorMessage from "../ui/ErrorMessage"
 import { toast } from "react-toastify"
+import PhoneInputWithFlag from "./PhoneInputWithFlag"
+import { CountryCodeItem, DEFAULT_COUNTRY } from "@/src/data/countryCodes"
+import { useRouter } from "next/navigation"
+
+type ContactChannel = 'phone' | 'email'
+
+const inputClassName =
+    "w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#47A329] focus:bg-white focus:ring-4 focus:ring-[#47A329]/15 outline-none transition-all p-3.5 rounded-xl text-[#141B2D] placeholder:text-slate-400"
 
 export default function ForgotPasswordForm() {
     const router = useRouter()
+    const [channel, setChannel] = useState<ContactChannel>('phone')
+    const [selectedCountry, setSelectedCountry] = useState<CountryCodeItem>(DEFAULT_COUNTRY)
+    const [localPhone, setLocalPhone] = useState('')
+
     const [state, dispatch] = useFormState(forgotPassword, {
-       errors: [],
-       success: '' 
+        errors: {},
+        success: '',
     })
 
-    useEffect(()=>{
+    useEffect(() => {
         if (state.errors) {
-            state.errors.forEach(error => {
+            state.errors.general?.forEach((error) =>
                 toast.error(error)
-            })
+            )
         }
         if (state.success) {
             toast.success(state.success)
             router.push('/auth/new-password')
         }
-    },[state])
+    }, [state])
 
-  return (
-    <form
-      action={dispatch}
-      className="mt-10 space-y-5 text-[#141B2D]"
-      noValidate
-    >
-      <div className="flex flex-col gap-2 mb-8">
-        <label
-          htmlFor="email"
-          className="font-bold text-lg text-[#141B2D]"
+    const handleSelectChannel = (nextChannel: ContactChannel) => {
+        setChannel(nextChannel)
+        if (nextChannel === 'email') {
+            setLocalPhone('')
+        }
+        requestAnimationFrame(() => {
+            const targetId = nextChannel === 'phone' ? 'phone_local' : 'email'
+            document.getElementById(targetId)?.focus()
+        })
+    }
+
+    return (
+        <form
+            action={dispatch}
+            className="mt-10 space-y-5 text-[#141B2D]"
+            noValidate
         >
-          Email
-        </label>
+            <input type="hidden" name="channel" value={channel} />
 
-        <input
-          id="email"
-          type="email"
-          placeholder="Email de Registro"
-          className="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#47A329] focus:bg-white focus:ring-4 focus:ring-[#47A329]/15 outline-none transition-all p-3.5 rounded-xl text-[#141B2D] placeholder:text-slate-400"
-          name="email"
-        />
-      </div>
+            <div className="space-y-2">
+                <span className="block text-sm font-semibold text-slate-600">
+                    ¿Cómo deseas recibir el código de recuperación?
+                </span>
+                <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                    <button
+                        type="button"
+                        onClick={() => handleSelectChannel('phone')}
+                        className={`py-2 px-3 rounded-lg text-sm font-bold transition-all cursor-pointer ${
+                            channel === 'phone'
+                                ? 'bg-white text-[#141B2D] shadow-sm border border-slate-200/80'
+                                : 'text-slate-500 hover:text-[#141B2D]'
+                        }`}
+                    >
+                        Teléfono / WhatsApp
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleSelectChannel('email')}
+                        className={`py-2 px-3 rounded-lg text-sm font-bold transition-all cursor-pointer ${
+                            channel === 'email'
+                                ? 'bg-white text-[#141B2D] shadow-sm border border-slate-200/80'
+                                : 'text-slate-500 hover:text-[#141B2D]'
+                        }`}
+                    >
+                        Correo electrónico
+                    </button>
+                </div>
+            </div>
 
-      <input
-        type="submit"
-        value="Enviar Instrucciones"
-        className="bg-gradient-to-r from-[#47A329] to-[#38881e] hover:from-[#3d8f22] hover:to-[#2e7217] active:scale-[0.99] shadow-lg shadow-[#47A329]/25 w-full p-3.5 rounded-xl text-white font-black text-lg tracking-wide cursor-pointer transition-all block"
-      />
-    </form>
-  );
+            {channel === 'phone' ? (
+                <PhoneInputWithFlag
+                    error={state.errors.phone?.[0]}
+                    selectedCountry={selectedCountry}
+                    onCountryChange={setSelectedCountry}
+                    localPhone={localPhone}
+                    onLocalPhoneChange={setLocalPhone}
+                    inputClassName={inputClassName}
+                />
+            ) : (
+                <div className="flex flex-col gap-2">
+                    <label
+                        className="font-bold text-lg text-[#141B2D]"
+                        htmlFor="email"
+                    >
+                        Email
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Email de Registro"
+                        className={inputClassName}
+                        name="email"
+                    />
+                    {state.errors.email?.[0] && (
+                        <ErrorMessage>
+                            {state.errors.email[0]}
+                        </ErrorMessage>
+                    )}
+                </div>
+            )}
+
+            <input
+                type="submit"
+                value="Enviar Instrucciones"
+                className="bg-gradient-to-r from-[#47A329] to-[#38881e] hover:from-[#3d8f22] hover:to-[#2e7217] active:scale-[0.99] shadow-lg shadow-[#47A329]/25 w-full p-3.5 rounded-xl text-white font-black text-lg tracking-wide cursor-pointer transition-all block"
+            />
+        </form>
+    )
 }
