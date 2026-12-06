@@ -65,20 +65,69 @@ export const TokenSchema = z.string({ message: 'Token no válido' })
 
 
 
+/*** LOGIN ***/
+const normalizePhone = (value: string) =>
+    value.replace(/[\s()-]/g, '').trim()
 
-export const LoginSchema = z.object({
-        email: z.string()
-                .min(1, {message: 'El Email es Obligatorio'})
-                .email( {message: 'Email no válido'}),
-        password: z.string()
-                .min(1, {message: 'El Password no puede ir vacio'})
-})
+export const LoginSchema = z
+    .object({
+        channel: z.enum(['phone', 'email']).optional(),
+        phone: z
+            .string()
+            .trim()
+            .transform(normalizePhone)
+            .optional()
+            .or(z.literal('')),
+        email: z
+            .string()
+            .trim()
+            .toLowerCase()
+            .optional()
+            .or(z.literal('')),
+        password: z
+            .string()
+            .min(1, { message: 'El Password no puede ir vacio' }),
+    })
+    .superRefine((data, ctx) => {
+        const hasPhone = Boolean(data.phone)
+        const hasEmail = Boolean(data.email)
+
+        if (!hasPhone && !hasEmail) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: [data.channel === 'email' ? 'email' : 'phone'],
+                message:
+                    data.channel === 'email'
+                        ? 'El Email es obligatorio'
+                        : 'El Teléfono es obligatorio',
+            })
+            return
+        }
+
+        if (hasPhone && !/^\+[1-9]\d{6,14}$/.test(data.phone!)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['phone'],
+                message: 'Teléfono no válido',
+            })
+        }
+
+        if (hasEmail && !z.string().email().safeParse(data.email).success) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['email'],
+                message: 'Email no válido',
+            })
+        }
+    })
 
 
+/*** USER ***/
 export const UserSchema = z.object({
-        id: z.number(),
-        name: z.string(),
-        email: z.string().email()
+  id: z.number(),
+  name: z.string(),
+  email: z.string().email().nullable().optional(),
+  phone: z.string().nullable().optional(),
 })
 
 export type User = z.infer<typeof UserSchema>;

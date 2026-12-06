@@ -35,7 +35,7 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
             if (typeof decoded === 'object' && decoded.id) {
                 // 4. Buscar al usuario en la base de datos omitiendo datos sensibles (password)
                 req.user = await User.findByPk(decoded.id, {
-                    attributes: ['id', 'name', 'email']
+                    attributes: ['id', 'name', 'email', 'phone']
                 })
 
                 // 5. Continuar con la ejecución de la ruta

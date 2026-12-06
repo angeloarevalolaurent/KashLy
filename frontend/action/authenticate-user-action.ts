@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 type ActionStateType = {
     errors: {
         email?: string[],
+        phone?: string[],
         password?: string[],
         general?: string[]
     }
@@ -16,7 +17,9 @@ type ActionStateType = {
 export async function authenticate (prevState:ActionStateType ,formData: FormData): Promise<ActionStateType> {
 
     const loginCredentials = {
-        email: formData.get('email'),
+        channel: formData.get('channel'),
+        email: formData.get('email') ?? '',
+        phone: formData.get('phone') ?? '',
         password:formData.get('password')
     }
 
@@ -25,7 +28,6 @@ export async function authenticate (prevState:ActionStateType ,formData: FormDat
     if (!auth.success) {
         return{
             errors: auth.error.flatten().fieldErrors,
-           
         }
     }
 
@@ -37,7 +39,8 @@ export async function authenticate (prevState:ActionStateType ,formData: FormDat
         }, 
         body: JSON.stringify({
             password: auth.data.password,
-            email: auth.data.email
+            email: auth.data.email || null,
+            phone: auth.data.phone || null
         })
     })
 

@@ -215,7 +215,7 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
                     {user.name}
                   </p>
                   <p className="truncate text-[11px] text-slate-500">
-                    {user.email}
+                    {user.email || user.phone }
                   </p>
                 </div>
 
