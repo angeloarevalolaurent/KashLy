@@ -193,6 +193,19 @@ export const ResetPasswordSchema = z.object({
         path: ["password_confirmation"]
 });
 
+
+
+export const BudgetAPIResponseSchema = z.object({
+        id: z.number(),
+        name: z.string(),
+        amount: z.string(),
+        category:z.string(),
+        userId: z.number(),
+        createdAt: z.string(),
+        updatedAt: z.string()
+})
+export const BudgetsAPIResponseSchema = z.array(BudgetAPIResponseSchema)
+
 export const ErrorResponseSchema = z.object({
         error: z.string()
 })

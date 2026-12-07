@@ -129,9 +129,7 @@ export class AuthController {
         } catch (error) {
             console.error('Detalle del error en login:', error)
              res.status(500).json({ error: 'Hubo un error' })
-        }
-
-        
+        }   
     }
 
     static forgotPassword = async (req: Request, res: Response) => {

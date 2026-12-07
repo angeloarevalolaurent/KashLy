@@ -3,9 +3,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/solid";
 
 
 
-export default function AdminDashboardPage() {
-
- 
+export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
