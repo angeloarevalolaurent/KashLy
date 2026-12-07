@@ -1,7 +1,7 @@
 "use server"
 
-import { DraftBudgetSchema } from "@/src/schemas"
-
+import { DraftBudgetSchema, SuccessSchema } from "@/src/schemas"
+import { cookies } from "next/headers"
 
 
 type ActionState ={
@@ -29,15 +29,29 @@ export async function createBudget (prevState: ActionState, formData: FormData) 
             errors: fieldErrors,
             success: "",
         }
-  }
+    }
 
   
-    console.log(!budget.success);
-    
+    const token = cookies().get('KashLy_TOOKEN')?.value
+    const url = `${process.env.API_URL}/budgets`
+    const req = await fetch(url,{
+        method: 'POST',
+        headers:{
+            'Content-type' : 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            name: budget.data.name,
+            category: budget.data.category,
+            amount: budget.data.amount
+        })
+    })
 
+    const json = await req.json()
 
+    const success = SuccessSchema.parse(json)
     return{
         errors: {},
-        success:''
+        success
     }
 }
