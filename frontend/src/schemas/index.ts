@@ -195,6 +195,24 @@ export const ResetPasswordSchema = z.object({
 
 
 
+
+export const DraftBudgetSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "El Nombre del Presupuesto es Obligatorio" })
+    .min(3, { message: "El Nombre del Presupuesto debe tener al menos 3 caracteres" }),
+  category: z
+    .string()
+    .trim()
+    .min(1, { message: "La Categoría es Obligatoria" }),
+  amount: z.coerce
+    .number({ message: "Cantidad no válida" })
+    .finite({ message: "Cantidad no válida" })
+    .min(10, { message: "La Cantidad debe ser mayor o igual a 10" }),
+})
+
+
 export const BudgetAPIResponseSchema = z.object({
         id: z.number(),
         name: z.string(),
@@ -205,6 +223,9 @@ export const BudgetAPIResponseSchema = z.object({
         updatedAt: z.string()
 })
 export const BudgetsAPIResponseSchema = z.array(BudgetAPIResponseSchema)
+
+
+
 
 export const ErrorResponseSchema = z.object({
         error: z.string()

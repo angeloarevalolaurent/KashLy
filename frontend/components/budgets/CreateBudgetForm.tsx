@@ -1,10 +1,21 @@
 "use client"
 
+import { createBudget } from "@/action/create-budget-action"
 import { categories } from "@/src/data/categories"
+import { useFormState } from "react-dom"
+import ErrorMessage from "../ui/ErrorMessage"
+
 
 export default function CreateBudgetForm() {
+    
+    const [state, dispatch] = useFormState(createBudget,{
+         errors: {},
+         success:''
+    })
+
+
   return (
-    <form className="space-y-6" noValidate>
+    <form action={dispatch} className="space-y-6" noValidate>
       <div className="space-y-2">
         <label
           htmlFor="name"
@@ -19,6 +30,11 @@ export default function CreateBudgetForm() {
           placeholder="Nombre del Presupuesto"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:outline-none"
         />
+        {state.errors.name?.[0] && (
+                <ErrorMessage>
+                    {state.errors.name[0]}
+                </ErrorMessage>
+            )}
       </div>
 
       <div className="space-y-2">
@@ -43,6 +59,11 @@ export default function CreateBudgetForm() {
                 </option>
             )}
         </select>
+        {state.errors.category?.[0] && (
+                <ErrorMessage>
+                    {state.errors.category[0]}
+                </ErrorMessage>
+            )}
       </div>
 
       <div className="space-y-2">
@@ -59,6 +80,11 @@ export default function CreateBudgetForm() {
           placeholder="Cantidad Presupuesto"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:outline-none"
         />
+        {state.errors.amount?.[0] && (
+            <ErrorMessage>
+                {state.errors.amount[0]}
+            </ErrorMessage>
+        )}
       </div>
 
       <button
