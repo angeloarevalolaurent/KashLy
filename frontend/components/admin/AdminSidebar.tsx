@@ -128,11 +128,14 @@ const navGroups: NavGroup[] = [
 interface AdminSidebarProps {
   mobileOpen: boolean;
   onCloseMobileMenu: () => void;
-  user:User
+  user: User;
 }
 
-export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminSidebarProps) {
-
+export default function AdminSidebar({
+  mobileOpen,
+  onCloseMobileMenu,
+  user,
+}: AdminSidebarProps) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -154,18 +157,18 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminS
   };
 
   const sidebarContent = (
-    <aside className="flex h-full w-64 flex-col justify-between bg-[#141B2D] px-3.5 py-5 text-white">
+    <aside className="flex h-full w-64 flex-col justify-between bg-[#F7F8FA] px-3.5 py-5 text-slate-800">
       <div className="space-y-4">
         {/* Cabecera móvil */}
         <div className="flex items-center justify-between px-2 lg:hidden">
-          <span className="text-xs font-black tracking-wider text-slate-400 uppercase">
+          <span className="text-xs font-extrabold tracking-wider text-slate-400 uppercase">
             Navegación
           </span>
           <button
             type="button"
             onClick={onCloseMobileMenu}
             aria-label="Cerrar menú lateral"
-            className="rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900"
           >
             <XMarkIcon className="h-5 w-5" />
           </button>
@@ -177,32 +180,35 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminS
 
           return (
             <div key={group.id}>
-              {index > 0 && <div className="my-4 border-t border-white/10" />}
+              {index > 0 && <div className="my-4 border-t border-slate-200/80" />}
 
               <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                 {group.label}
               </p>
 
-              <nav aria-label={`Menú de ${group.label.toLowerCase()}`} className="space-y-1">
+              <nav
+                aria-label={`Menú de ${group.label.toLowerCase()}`}
+                className="space-y-1"
+              >
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const active = isRouteActive(item.href);
 
                   const linkClasses = isSecondary
                     ? active
-                      ? "bg-white/10 font-bold text-[#F29D18]"
-                      : "font-semibold text-slate-300 hover:bg-white/5 hover:text-white"
+                      ? "bg-[#111827] font-bold text-white shadow-sm shadow-slate-900/10"
+                      : "font-semibold text-slate-600 hover:bg-white hover:text-slate-900"
                     : active
-                      ? "bg-gradient-to-r from-[#47A329] to-[#38881e] font-bold text-white shadow-md shadow-[#47A329]/25"
-                      : "font-bold text-slate-300 hover:bg-white/5 hover:text-white";
+                      ? "bg-[#111827] font-bold text-white shadow-sm shadow-slate-900/10"
+                      : "font-semibold text-slate-600 hover:bg-white hover:text-slate-900";
 
                   const iconClasses = isSecondary
                     ? active
                       ? "text-[#F29D18]"
-                      : "text-slate-400 group-hover:text-[#47A329]"
+                      : "text-slate-400 group-hover:text-slate-700"
                     : active
-                      ? "text-white"
-                      : "text-slate-400 group-hover:text-[#F29D18]";
+                      ? "text-[#4ADE80]"
+                      : "text-slate-400 group-hover:text-[#15803D]";
 
                   return (
                     <Link
@@ -226,12 +232,12 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminS
         })}
       </div>
 
-     {/* Cerrar sesión */}
-      <div className="mt-6 border-t border-white/10 pt-4">
+      {/* Cerrar sesión */}
+      <div className="mt-6 border-t border-slate-200/80 pt-4">
         <button
           type="button"
-          onClick={async () =>  await logout() }
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-rose-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+          onClick={async () => await logout()}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700"
         >
           <ArrowRightOnRectangleIcon className="h-5 w-5 shrink-0" />
           <span>Cerrar sesión</span>
@@ -243,7 +249,7 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminS
   return (
     <>
       {/* Sidebar fijo en escritorio */}
-      <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-[#1e293b]">
+      <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-slate-200/80">
         <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
           {sidebarContent}
         </div>
@@ -253,10 +259,10 @@ export default function AdminSidebar({mobileOpen,onCloseMobileMenu,user}: AdminS
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#141B2D]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/35 backdrop-blur-xs"
             onClick={onCloseMobileMenu}
           />
-          <div className="relative z-50 flex h-full w-64 max-w-[80vw]">
+          <div className="relative z-50 flex h-full w-64 max-w-[80vw] shadow-xl">
             {sidebarContent}
           </div>
         </div>
