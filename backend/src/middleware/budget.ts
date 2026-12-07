@@ -60,6 +60,11 @@ export const validateBudgetInput = async (req: Request, res: Response, next: Nex
             .notEmpty().withMessage('La cantidad del presupuesto no puede ir vacio')
             .isNumeric().withMessage('Cantidad no válida')
             .custom(value => value > 0).withMessage('El presupuesto debe ser mayor a 0').run(req)
+    await body("category")
+            .trim()
+            .notEmpty()
+            .withMessage("La categoría del presupuesto no puede ir vacía")
+            .run(req);
 
     let errors = validationResult(req)
     if (!errors.isEmpty()) {

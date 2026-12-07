@@ -19,6 +19,12 @@ class Budget extends Model {
     })
     declare  amount : number
 
+    @AllowNull(false)
+    @Column({
+        type: DataType.STRING(20)
+    })
+    declare category : string
+
     @HasMany(() => Expense,{
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
