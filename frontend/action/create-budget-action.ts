@@ -2,6 +2,7 @@
 
 import getToken from "@/src/auth/token"
 import { DraftBudgetSchema, SuccessSchema } from "@/src/schemas"
+import { revalidatePath } from "next/cache"
 
 
 
@@ -51,6 +52,7 @@ export async function createBudget (prevState: ActionState, formData: FormData) 
     const json = await req.json()
 
     const success = SuccessSchema.parse(json)
+    revalidatePath('/admin/budgets')
     return{
         errors: {},
         success

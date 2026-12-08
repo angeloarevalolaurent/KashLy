@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { PlusIcon } from "@heroicons/react/24/outline";
+import { getUserBudgets } from "@/src/services/budgets";
+import EmptyBudgetsSkeleton from "@/components/budgets/EmptyBudgetsSkeleton";
+import BudgetCard from "@/components/budgets/BudgetCard";
 
-export default function AdminPage() {
+export default async function BudgetPage() {
+  const budgets = await getUserBudgets();
+
   return (
     <div className="space-y-8">
       {/* Encabezado y acción principal */}
@@ -29,11 +34,17 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Área reservada para el listado o estado vacío */}
+      {/* Área de presupuestos o esqueleto vacío */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-        <p className="text-sm text-slate-500">
-          Aquí se mostrarán tus presupuestos registrados.
-        </p>
+        {budgets.length > 0 ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {budgets.map((budget) => (
+              <BudgetCard key={budget.id} budget={budget} />
+            ))}
+          </div>
+        ) : (
+          <EmptyBudgetsSkeleton />
+        )}
       </div>
     </div>
   );
