@@ -1,6 +1,11 @@
 import { categories } from "@/src/data/categories";
+import type { Budget } from "@/src/schemas";
 
-export default function EditBudgetForm() {
+interface EditBudgetFormProps {
+  budget: Budget;
+}
+
+export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
   return (
     <form className="space-y-6" noValidate>
       <div className="space-y-2">
@@ -13,8 +18,9 @@ export default function EditBudgetForm() {
         <input
           id="name"
           type="text"
-          placeholder="Ej. Mercado mensual"
           name="name"
+          defaultValue={budget.name}
+          placeholder="Ej. Mercado mensual"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         />
       </div>
@@ -29,8 +35,9 @@ export default function EditBudgetForm() {
         <input
           id="amount"
           type="number"
-          placeholder="Ej. 500"
           name="amount"
+          defaultValue={budget.amount}
+          placeholder="Ej. 500"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 tabular-nums transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         />
       </div>
@@ -45,7 +52,7 @@ export default function EditBudgetForm() {
         <select
           id="category"
           name="category"
-          defaultValue=""
+          defaultValue={budget.category}
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#141B2D] transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         >
           <option value="" disabled>
