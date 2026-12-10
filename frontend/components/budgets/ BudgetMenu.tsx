@@ -33,7 +33,7 @@ export default function BudgetMenu({budgetId} : {budgetId : Budget['id']}) {
             </MenuItem>
             <MenuItem>
               <Link
-                href={``}
+                href={`/admin/budgets/${budgetId}/edit`}
                 className="block px-3.5 py-2 text-xs font-semibold text-[#141B2D] transition-colors data-focus:bg-slate-100 data-focus:text-[#141B2D]"
               >
                 Editar Presupuesto
