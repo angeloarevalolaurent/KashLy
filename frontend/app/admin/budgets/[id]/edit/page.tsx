@@ -1,10 +1,11 @@
 
+import { getBudget } from "@/src/services/budgets";
 
 
 
-export default function EditBudgetPage({params}: {params: {id: string}}) {
+export default async function EditBudgetPage({params}: {params: {id: string}}) {
     const {id} = params
-    console.log(id);
+   await getBudget(id)
     
   return (
     <div>EditBudgetPage a</div>
