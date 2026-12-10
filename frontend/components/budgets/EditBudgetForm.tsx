@@ -1,13 +1,23 @@
+"use client"
+import { editBudget } from "@/action/edit-budget-action";
 import { categories } from "@/src/data/categories";
 import type { Budget } from "@/src/schemas";
+import { useFormState } from "react-dom";
 
 interface EditBudgetFormProps {
   budget: Budget;
 }
 
 export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
-  return (
-    <form className="space-y-6" noValidate>
+  
+    const editBudgetWithId = editBudget.bind(null, budget.id)
+    const [state, dispatch] = useFormState(editBudgetWithId,{
+        errors:{},
+        success:''
+    })
+  
+    return (
+    <form className="space-y-6" noValidate action={dispatch}>
       <div className="space-y-2">
         <label
           htmlFor="name"
