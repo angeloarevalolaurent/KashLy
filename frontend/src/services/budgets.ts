@@ -37,5 +37,7 @@ export const getBudget = cache(async (budgetId: string) => {
     notFound()
   }
   
-  return json
+  
+  const budget = BudgetAPIResponseSchema.parse(json)
+  return budget
 })
