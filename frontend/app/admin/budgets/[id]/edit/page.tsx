@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import { getBudget } from "@/src/services/budgets";
+import EditBudgetForm from '@/components/budgets/EditBudgetForm';
 
 
 
@@ -41,7 +42,7 @@ export default async function EditBudgetPage({params}: {params: {id: string}}) {
       {/* Contenedor del formulario de edición */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
         {/* Aquí irá tu formulario de edición */}
-        
+        <EditBudgetForm/>
       </div>
     </div>
     </>
