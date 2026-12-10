@@ -23,7 +23,7 @@ export async function getUserBudgets(){
 
 
 export const getBudget = cache(async (budgetId: string) => {
-  const token = await getToken()
+  const token = getToken()
   const url = `${process.env.API_URL}/budgets/${budgetId}`
   const req = await fetch(url, {
     headers: {
@@ -31,12 +31,11 @@ export const getBudget = cache(async (budgetId: string) => {
     },
   })
 
+  const json = await req.json()
+
   if (!req.ok) {
     notFound()
   }
-
-  const json = await req.json()
-   console.log(req.ok);
-  console.log(json);
-  return BudgetAPIResponseSchema.parse(json)
+  
+  return json
 })
