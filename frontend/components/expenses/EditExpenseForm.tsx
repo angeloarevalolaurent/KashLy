@@ -1,9 +1,11 @@
+
+import { DraftExpense } from "@/src/schemas";
 import { DialogTitle } from "@headlessui/react";
 import { useParams, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function EditExpenseForm({ closeModal }: { closeModal: () => void }) {
-  
+  const [expense, setExpense] = useState<DraftExpense>()
   const {id: budgetId} = useParams()
 
   const searchParams = useSearchParams()
@@ -16,7 +18,7 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
     const url = `${process.env.NEXT_PUBLIC_URL}/admin/api/budgets/${budgetId}/expenses/${expenseId}`
     fetch(url)
       .then(res => res.json())
-      .then(data => console.log(data))
+      .then(data => setExpense(data))
   },[])
   
   return (
@@ -57,7 +59,8 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
             name="name"
             placeholder="Ej. Bebidas y postres"
             className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
-          />
+            defaultValue={expense?.name}
+         />
         </div>
 
         <div className="space-y-2">
@@ -73,6 +76,7 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
             name="amount"
             placeholder="0.00"
             className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 tabular-nums transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
+            defaultValue={expense?.amount}
           />
         </div>
 

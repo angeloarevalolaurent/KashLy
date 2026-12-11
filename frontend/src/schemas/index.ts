@@ -257,3 +257,4 @@ export const ErrorResponseSchema = z.object({
 export const SuccessSchema = z.string().min(1, {message: 'Válor no válido'})
 
 export type Expense = z.infer<typeof ExpenseAPIResponseSchema>
+export type DraftExpense = z.infer<typeof DraftExpenseSchema>
