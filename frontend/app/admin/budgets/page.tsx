@@ -3,6 +3,7 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import { getUserBudgets } from "@/src/services/budgets";
 import EmptyBudgetsSkeleton from "@/components/budgets/EmptyBudgetsSkeleton";
 import BudgetCard from "@/components/budgets/BudgetCard";
+import DeleteBudgetModal from "@/components/budgets/DeleteBudgetModal";
 
 export default async function BudgetPage() {
   const budgets = await getUserBudgets();
@@ -37,11 +38,15 @@ export default async function BudgetPage() {
       {/* Área de presupuestos o esqueleto vacío */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
         {budgets.length > 0 ? (
+          <>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {budgets.map((budget) => (
               <BudgetCard key={budget.id} budget={budget} />
             ))}
           </div>
+          <DeleteBudgetModal/>
+          </>
+          
         ) : (
           <EmptyBudgetsSkeleton />
         )}

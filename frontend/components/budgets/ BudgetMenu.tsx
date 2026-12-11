@@ -4,8 +4,10 @@ import Link from "next/link"
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from "@headlessui/react"
 import { EllipsisVerticalIcon } from "@heroicons/react/20/solid"
 import { Budget } from "@/src/schemas"
+import { useRouter } from "next/navigation"
 
 export default function BudgetMenu({budgetId} : {budgetId : Budget['id']}) {
+    const router = useRouter()
   return (
     <>
       <Menu as="div" className="relative flex-none">
@@ -46,7 +48,7 @@ export default function BudgetMenu({budgetId} : {budgetId : Budget['id']}) {
               <button
                 type="button"
                 className="block w-full px-3.5 py-2 text-left text-xs font-semibold text-red-600 transition-colors data-focus:bg-red-50 data-focus:text-red-700"
-                onClick={ () => {} }
+                onClick={ () => router.push(`?deleteBudgetId=${budgetId}`)}
               >
                 Eliminar Presupuesto
               </button>
