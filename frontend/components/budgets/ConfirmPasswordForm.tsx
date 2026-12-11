@@ -5,13 +5,15 @@ import { DialogTitle } from "@headlessui/react"
 import { useFormState } from "react-dom"
 import { deleteBudget } from "@/action/delete-budget-action"
 import ErrorMessage from "../ui/ErrorMessage"
+import { useEffect } from "react"
+import { toast } from "react-toastify"
 
 
 export default function ConfirmPasswordForm() {
   const pathname = usePathname()
   const router = useRouter()
   const searchParams = useSearchParams()
-
+  const deleteBudgetId = +searchParams.get('deleteBudgetId')!
   const closeModal = () => {
     const hideModal = new URLSearchParams(searchParams.toString())
     hideModal.delete("deleteBudgetId")
@@ -19,8 +21,6 @@ export default function ConfirmPasswordForm() {
     router.replace(query ? `${pathname}?${query}` : pathname)
   }
 
-
-  const deleteBudgetId = +searchParams.get('deleteBudgetId')!
   const deleteBudgetWithPassword = deleteBudget.bind(null, deleteBudgetId)
 
   const [state, dispatch] = useFormState(deleteBudgetWithPassword,{
@@ -28,6 +28,15 @@ export default function ConfirmPasswordForm() {
     success:''
   })
 
+  useEffect(() => {
+    if (state.success) {
+        toast.success(state.success,{
+            toastId: 'delete-budget-success'
+        })
+        closeModal()
+    }
+  }, [state.success, closeModal])
+  
 
   return (
     <div className="space-y-6">
