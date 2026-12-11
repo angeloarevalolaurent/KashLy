@@ -227,6 +227,12 @@ export const BudgetsAPIResponseSchema = z.array(BudgetAPIResponseSchema)
 
 
 
+export const PasswordValidationSchema = z
+  .string()
+  .min(1, { message: "El Password es obligatorio" })
+  .min(8, { message: "El Password debe ser de al menos 8 caracteres" })
+
+
 
 export const ErrorResponseSchema = z.object({
         error: z.string()

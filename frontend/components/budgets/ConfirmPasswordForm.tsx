@@ -2,6 +2,10 @@
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
 import { DialogTitle } from "@headlessui/react"
+import { useFormState } from "react-dom"
+import { deleteBudget } from "@/action/delete-budget-action"
+import ErrorMessage from "../ui/ErrorMessage"
+
 
 export default function ConfirmPasswordForm() {
   const pathname = usePathname()
@@ -14,6 +18,16 @@ export default function ConfirmPasswordForm() {
     const query = hideModal.toString()
     router.replace(query ? `${pathname}?${query}` : pathname)
   }
+
+
+  const deleteBudgetId = +searchParams.get('deleteBudgetId')!
+  const deleteBudgetWithPassword = deleteBudget.bind(null, deleteBudgetId)
+
+  const [state, dispatch] = useFormState(deleteBudgetWithPassword,{
+    errors:[],
+    success:''
+  })
+
 
   return (
     <div className="space-y-6">
@@ -44,7 +58,7 @@ export default function ConfirmPasswordForm() {
         </p>
       </div>
 
-      <form className="space-y-5" noValidate>
+      <form className="space-y-5" noValidate action={dispatch}>
         <div className="space-y-2">
           <label
             htmlFor="password"
@@ -59,6 +73,7 @@ export default function ConfirmPasswordForm() {
             placeholder="Tu contraseña actual"
             className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
           />
+          {state.errors.map(error => <ErrorMessage key={error}>{error}</ErrorMessage> )}
         </div>
 
         <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
