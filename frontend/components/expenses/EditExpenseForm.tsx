@@ -5,6 +5,8 @@ import { DialogTitle } from "@headlessui/react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormState } from "react-dom";
+import { toast } from "react-toastify";
+import ErrorMessage from "../ui/ErrorMessage";
 
 export default function EditExpenseForm({ closeModal }: { closeModal: () => void }) {
   const [expense, setExpense] = useState<DraftExpense>()
@@ -28,6 +30,17 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
       .then(data => setExpense(data))
   },[])
   
+  useEffect(() => {
+    if (state.errors.length) {
+      state.errors.forEach((error) => {
+        toast.error(error);
+      });
+    }
+    if (state.success) {
+      toast.success(state.success);
+      closeModal();
+    }
+  }, [state, closeModal]);
   return (
     <div className="space-y-6">
       {/* Encabezado del modal */}
@@ -54,6 +67,7 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
         className="space-y-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7"
         noValidate
       >
+         {state.errors.map(error => <ErrorMessage key={error}>{error}</ErrorMessage>)}
         <div className="space-y-2">
           <label
             htmlFor="name"
