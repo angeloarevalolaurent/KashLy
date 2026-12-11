@@ -2,8 +2,18 @@
 import Link from 'next/link';
 import { getBudget } from "@/src/services/budgets";
 import EditBudgetForm from '@/components/budgets/EditBudgetForm';
+import { Metadata } from 'next';
 
+export async function generateMetadata({params}:{params:{id:string}}): Promise<Metadata>{
 
+  const budget = await getBudget(params.id)
+
+  return{
+    title:`Editar ${budget.name} | KashLy`,
+    description: `KashLy - ${budget.name}`
+  }
+
+}
 
 
 export default async function EditBudgetPage({params}: {params: {id: string}}) {
