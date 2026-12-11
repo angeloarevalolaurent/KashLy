@@ -63,7 +63,7 @@ export async function editBudget(budgetId: Budget['id'], prevState:ActionStateTy
 
     const success = SuccessSchema.parse(json)
 
-   
+    revalidatePath('/admin/budgets')
     return{
         errors:{},
         success
