@@ -1,18 +1,25 @@
 
+import editExpense from "@/action/edit-expense-action";
 import { DraftExpense } from "@/src/schemas";
 import { DialogTitle } from "@headlessui/react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useFormState } from "react-dom";
 
 export default function EditExpenseForm({ closeModal }: { closeModal: () => void }) {
   const [expense, setExpense] = useState<DraftExpense>()
   const {id: budgetId} = useParams()
 
   const searchParams = useSearchParams()
-  const expenseId = searchParams.get('editExpenseId')
-  
-  console.log(budgetId);
-  console.log(expenseId);
+  const expenseId = searchParams.get('editExpenseId')!
+  const editExpenseWithBudgetId = editExpense.bind(null, {
+    budgetId: +budgetId,
+    expenseId: +expenseId 
+  })
+  const [state, dispatch] = useFormState(editExpenseWithBudgetId, {
+    errors: [],
+    success: ''
+  })
   
   useEffect(()=>{
     const url = `${process.env.NEXT_PUBLIC_URL}/admin/api/budgets/${budgetId}/expenses/${expenseId}`
@@ -43,6 +50,7 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
 
       {/* Formulario */}
       <form
+      action={dispatch}
         className="space-y-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7"
         noValidate
       >
