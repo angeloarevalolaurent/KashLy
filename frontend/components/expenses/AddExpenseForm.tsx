@@ -1,6 +1,19 @@
+import createExpense from "@/action/create-expense-action";
 import { DialogTitle } from "@headlessui/react";
+import { useParams } from "next/navigation";
+import { useFormState } from "react-dom";
 
 export default function AddExpenseForm() {
+
+  const {id} = useParams()
+
+  const createExpenseWithBudgetId = createExpense.bind(null, +id)
+  
+  const [state, dispatch] = useFormState(createExpenseWithBudgetId, {
+        errors: [],
+        success: ''
+    })
+
   return (
     <div className="space-y-6">
       <div className="space-y-2 border-b border-slate-200/80 pb-4">
@@ -22,7 +35,7 @@ export default function AddExpenseForm() {
         </p>
       </div>
 
-      <form className="space-y-5" noValidate>
+      <form className="space-y-5" noValidate action={dispatch}>
         <div className="space-y-2">
           <label
             htmlFor="name"
