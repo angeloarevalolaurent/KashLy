@@ -1,7 +1,23 @@
 import { DialogTitle } from "@headlessui/react";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
 export default function EditExpenseForm({ closeModal }: { closeModal: () => void }) {
   
+  const {id: budgetId} = useParams()
+
+  const searchParams = useSearchParams()
+  const expenseId = searchParams.get('editExpenseId')
+  
+  console.log(budgetId);
+  console.log(expenseId);
+  
+  useEffect(()=>{
+    const url = `${process.env.NEXT_PUBLIC_URL}/admin/api/budgets/${budgetId}/expenses/${expenseId}`
+    fetch(url)
+      .then(res => res.json())
+      .then(data => console.log(data))
+  },[])
   
   return (
     <div className="space-y-6">
