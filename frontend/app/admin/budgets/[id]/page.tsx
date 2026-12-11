@@ -7,6 +7,9 @@ import { getBudget } from "@/src/services/budgets";
 import { formatCurrency } from "@/src/utils";
 import AddExpenseButton from "@/components/expenses/AddExpenseButton";
 import ModalContainer from "@/components/ui/ModalContainer";
+import ExpensesSection from "@/components/expenses/ExpensesSection";
+import EmptyBudgetsSkeleton from "@/components/budgets/EmptyBudgetsSkeleton";
+import DetailsSkeleton from "@/components/expenses/DetailsSkeleton";
 
 interface BudgetDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -36,7 +39,8 @@ export default async function BudgetDetailsPage({
 
   const { id } = await params;
   const budget = await getBudget(id);
-
+  console.log(budget);
+  
   const matchedCategory = categories.find(
     (cat) => cat.id === budget.category || cat.icon === budget.category
   );
@@ -91,12 +95,24 @@ export default async function BudgetDetailsPage({
         </div>
       </div>
 
+     {(budget.expenses?.length ?? 0) > 0 ? (
+        <>
+         
+            {/* Fila superior: Presupuesto asignado, Total gastado y Disponible */}
+            <ExpenseSummaryMetrics
+             
+            />
 
-      {/* Fila superior: Presupuesto asignado, Total gastado y Disponible */}
-      <ExpenseSummaryMetrics
-      />
-
-      {/* Siguiente bloque: Gastos registrados + Distribución / Última actividad */}
+            {/* Siguiente bloque: Gastos registrados + Distribución / Última actividad */}
+            <ExpensesSection 
+             expenses={budget.expenses ?? []}
+            />
+          
+        
+        </>
+      ) : (
+        <DetailsSkeleton />
+      )}
     </div>
 
     <ModalContainer/>
