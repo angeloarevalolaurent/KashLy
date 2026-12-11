@@ -2,6 +2,17 @@
 import {  Fragment } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { Dialog, DialogPanel,  Transition, TransitionChild } from '@headlessui/react';
+import AddExpenseForm from '../expenses/AddExpenseForm';
+import DeleteExpenseForm from '../expenses/DeleteExpenseForm';
+import EditExpenseForm from '../expenses/EditExpenseForm';
+
+
+const componentsMap = {
+    "AddExpense": AddExpenseForm,
+    "EditExpense": EditExpenseForm,
+    "DeleteExpense": DeleteExpenseForm
+}
+
 
 export default function ModalContainer() {
   const router = useRouter()
@@ -10,6 +21,16 @@ export default function ModalContainer() {
 
   const showModal = searchParams.get('showModal')
   const show = showModal ? true : false
+
+  const addExpense = searchParams.get('addExpense')
+
+  const getComponentName = () => {
+    if(addExpense) return 'AddExpense'
+  }
+
+  const componentName = getComponentName()
+  const ComponentToRender = componentName ? componentsMap[componentName] : null;
+
 
   const closeModal = () => {
     const hideModal = new URLSearchParams(searchParams.toString())
@@ -47,7 +68,11 @@ export default function ModalContainer() {
                 leaveTo="opacity-0 scale-95"
               >
                 <DialogPanel className="w-full max-w-5xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
-                 
+                 {ComponentToRender ? 
+                    <ComponentToRender/>
+                    :
+                    null    
+                }
                 </DialogPanel>
               </TransitionChild>
             </div>
