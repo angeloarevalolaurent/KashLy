@@ -6,6 +6,7 @@ import {
   PencilSquareIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
+import ExpenseMenu from "./ExpenseMenu";
 
 export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
   return (
@@ -65,20 +66,9 @@ export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
                   </span>
 
                   <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      aria-label={`Editar gasto ${expense.name}`}
-                      className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-emerald-50 hover:text-[#15803D] focus:ring-2 focus:ring-[#47A329]/30 focus:outline-none"
-                    >
-                      <PencilSquareIcon className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Eliminar gasto ${expense.name}`}
-                      className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
-                    >
-                      <TrashIcon className="h-4 w-4" />
-                    </button>
+                    <ExpenseMenu
+                      expenseId={expense.id}
+                    />
                   </div>
                 </div>
               </li>
