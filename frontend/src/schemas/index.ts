@@ -234,6 +234,13 @@ export const PasswordValidationSchema = z
 
 
 
+export const DraftExpenseSchema = z.object({
+        name: z.string().min(1, { message: 'El nombre del gasto es obligatorio' }),
+        amount: z.coerce.number().min(1, { message: 'Cantidad no válida' })
+})
+
+
+
 export const ErrorResponseSchema = z.object({
         error: z.string()
 })
