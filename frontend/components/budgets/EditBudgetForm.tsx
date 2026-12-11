@@ -4,19 +4,31 @@ import { categories } from "@/src/data/categories";
 import type { Budget } from "@/src/schemas";
 import { useFormState } from "react-dom";
 import ErrorMessage from "../ui/ErrorMessage"
+import { useEffect } from "react";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 interface EditBudgetFormProps {
   budget: Budget;
 }
 
 export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
-  
+    const router = useRouter()
     const editBudgetWithId = editBudget.bind(null, budget.id)
     const [state, dispatch] = useFormState(editBudgetWithId,{
         errors:{},
         success:''
     })
   
+
+
+     useEffect(()=>{
+        if (state.success) {
+            toast.success(state.success)
+            router.push('/admin/budgets')
+        }
+    },[state])
+
     return (
     <form className="space-y-6" noValidate action={dispatch}>
       <div className="space-y-2">
