@@ -5,6 +5,7 @@ import ExpenseSummaryMetrics from "@/components/expenses/ExpenseSummaryMetrics"
 import { categories } from "@/src/data/categories";
 import { getBudget } from "@/src/services/budgets";
 import { formatCurrency } from "@/src/utils";
+import AddExpenseButton from "@/components/expenses/AddExpenseButton";
 
 interface BudgetDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -82,13 +83,7 @@ export default async function BudgetDetailsPage({
             <span>Volver</span>
           </Link>
 
-          <button
-            type="button"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#47A329] px-5 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#38881e] focus:ring-2 focus:ring-[#47A329]/30 focus:outline-none"
-          >
-            <PlusIcon className="h-4 w-4 stroke-[2.5]" />
-            <span>Agregar Gasto</span>
-          </button>
+          <AddExpenseButton/>
         </div>
       </div>
 
