@@ -6,6 +6,7 @@ import { categories } from "@/src/data/categories";
 import { getBudget } from "@/src/services/budgets";
 import { formatCurrency } from "@/src/utils";
 import AddExpenseButton from "@/components/expenses/AddExpenseButton";
+import ModalContainer from "@/components/ui/ModalContainer";
 
 interface BudgetDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -42,6 +43,9 @@ export default async function BudgetDetailsPage({
 
 
   return (
+    <>
+    
+
     <div className="space-y-6">
       {/* Encabezado y acciones */}
       <div className="flex flex-col-reverse items-start justify-between gap-4 border-b border-slate-200/80 pb-6 md:flex-row md:items-center">
@@ -94,5 +98,9 @@ export default async function BudgetDetailsPage({
 
       {/* Siguiente bloque: Gastos registrados + Distribución / Última actividad */}
     </div>
+
+    <ModalContainer/>
+
+    </>
   );
 }
