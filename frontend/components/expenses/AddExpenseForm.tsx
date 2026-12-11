@@ -3,8 +3,10 @@ import { DialogTitle } from "@headlessui/react";
 import { useParams } from "next/navigation";
 import { useFormState } from "react-dom";
 import ErrorMessage from "../ui/ErrorMessage";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
 
-export default function AddExpenseForm() {
+export default function AddExpenseForm({closeModal}:{closeModal: () => void}) {
 
   const {id} = useParams()
 
@@ -14,6 +16,13 @@ export default function AddExpenseForm() {
         errors: {},
         success: ''
     })
+
+     useEffect(() => {
+        if(state.success) {
+            toast.success(state.success)
+            closeModal()
+        }
+    }, [state])
 
   return (
     <div className="space-y-6">
@@ -79,12 +88,11 @@ export default function AddExpenseForm() {
           )}
         </div>
 
-        <button
+         <input 
           type="submit"
           className="w-full cursor-pointer rounded-xl bg-[#47A329] px-5 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-xs transition-colors hover:bg-[#38881e] focus:ring-2 focus:ring-[#47A329]/30 focus:outline-none"
-        >
-          Registrar Gasto
-        </button>
+          value='Registrar Gasto'
+        />
       </form>
     </div>
   );

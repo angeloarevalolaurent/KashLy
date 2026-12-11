@@ -69,7 +69,9 @@ export default function ModalContainer() {
               >
                 <DialogPanel className="w-full max-w-5xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
                  {ComponentToRender ? 
-                    <ComponentToRender/>
+                    <ComponentToRender
+                      closeModal={closeModal}
+                    />
                     :
                     null    
                 }
