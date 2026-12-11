@@ -3,6 +3,7 @@ import { editBudget } from "@/action/edit-budget-action";
 import { categories } from "@/src/data/categories";
 import type { Budget } from "@/src/schemas";
 import { useFormState } from "react-dom";
+import ErrorMessage from "../ui/ErrorMessage"
 
 interface EditBudgetFormProps {
   budget: Budget;
@@ -33,6 +34,11 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
           placeholder="Ej. Mercado mensual"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         />
+        {state.errors.name?.[0] && (
+                <ErrorMessage>
+                    {state.errors.name[0]}
+                </ErrorMessage>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -50,6 +56,11 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
           placeholder="Ej. 500"
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 tabular-nums transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         />
+        {state.errors.amount?.[0] && (
+                <ErrorMessage>
+                    {state.errors.amount[0]}
+                </ErrorMessage>
+         )}
       </div>
 
       <div className="space-y-2">
@@ -65,7 +76,7 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
           defaultValue={budget.category}
           className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#141B2D] transition-colors focus:border-[#47A329] focus:bg-white focus:ring-2 focus:ring-[#47A329]/20 focus:outline-none"
         >
-          <option value="" disabled>
+          <option value="" >
             -- Selecciona una categoría --
           </option>
           {categories.map((category) => (
@@ -74,6 +85,11 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
             </option>
           ))}
         </select>
+        {state.errors.category?.[0] && (
+                <ErrorMessage>
+                    {state.errors.category[0]}
+                </ErrorMessage>
+        )}
       </div>
 
       <button
