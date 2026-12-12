@@ -1,5 +1,9 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { DialogTitle } from "@headlessui/react";
+import { useFormState } from "react-dom";
+import deleteExpense from "@/action/delete-expense-action";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
 
 type DeleteExpenseForm = {
   closeModal: () => void
@@ -10,6 +14,27 @@ export default function DeleteExpenseForm({ closeModal }: DeleteExpenseForm) {
   const searchParams = useSearchParams()
   const expenseId = searchParams.get('deleteExpenseId')!
 
+  const deleteExpenseWithBudgetId = deleteExpense.bind(null, {
+    budgetId: +budgetId,
+    expenseId: +expenseId
+  })
+  const [state, dispatch] = useFormState(deleteExpenseWithBudgetId, {
+    errors: [],
+    success: ''
+  })
+
+  useEffect(() => {
+    if(state.success) {
+      toast.success(state.success)
+      closeModal()
+    }
+  }, [state])
+
+  useEffect(() => {
+    if(!Number.isInteger(+budgetId) || !Number.isInteger(+expenseId)) {
+      closeModal()
+    }
+  }, [])
 
 return (
    
@@ -32,7 +57,8 @@ return (
         <button
           type='button'
           className="bg-red-500 w-full p-3 text-white uppercase font-bold hover:bg-red-600 cursor-pointer transition-colors"
-        >Eliminar</button>
+          onClick={() => dispatch()}
+       >Eliminar</button>
       </div>
     </>
 )
