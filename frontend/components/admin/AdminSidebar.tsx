@@ -54,56 +54,6 @@ const navGroups: NavGroup[] = [
         icon: WalletIcon,
         description: "Crear y gestionar",
       },
-      {
-        name: "Gastos",
-        href: "/admin/expenses",
-        icon: ReceiptPercentIcon,
-        description: "Registrar movimientos",
-      },
-      {
-        name: "Estadísticas",
-        href: "/admin/statistics",
-        icon: ChartBarIcon,
-        description: "Gráficos y evolución",
-      },
-    ],
-  },
-  {
-    id: "productividad",
-    label: "Productividad",
-    variant: "primary",
-    items: [
-      {
-        name: "Recordatorios",
-        href: "/admin/reminders",
-        icon: BellAlertIcon,
-        description: "Fechas límite y vencimientos",
-      },
-      {
-        name: "Metas",
-        href: "/admin/goals",
-        icon: FlagIcon,
-        description: "Objetivos de ahorro y logros",
-      },
-      {
-        name: "Notas",
-        href: "/admin/notes",
-        icon: DocumentTextIcon,
-        description: "Apuntes y cotizaciones",
-      },
-    ],
-  },
-  {
-    id: "actividad",
-    label: "Actividad",
-    variant: "primary",
-    items: [
-      {
-        name: "Historial",
-        href: "/admin/history",
-        icon: ClockIcon,
-        description: "Registros y movimientos generales",
-      },
     ],
   },
   {
@@ -113,13 +63,8 @@ const navGroups: NavGroup[] = [
     items: [
       {
         name: "Mi perfil",
-        href: "/admin/profile",
+        href: "/admin/profile/settings",
         icon: UserIcon,
-      },
-      {
-        name: "Configuración",
-        href: "/admin/settings",
-        icon: Cog6ToothIcon,
       },
     ],
   },

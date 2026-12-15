@@ -117,72 +117,10 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
           </nav>
         </div>
 
-        {/* Centro: Buscador */}
-        <div className="hidden max-w-md flex-1 lg:block">
-          <label htmlFor="admin-global-search" className="sr-only">
-            Buscar presupuestos o gastos
-          </label>
-          <div className="relative">
-            <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              id="admin-global-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar presupuestos o gastos..."
-              className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] py-2 pr-4 pl-10 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-all focus:border-[#47A329] focus:bg-white focus:ring-4 focus:ring-[#47A329]/15 focus:outline-none"
-            />
-          </div>
-        </div>
+     
 
         {/* Derecha: Notificaciones + Avatar y Menú Desplegable */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Notificaciones */}
-          <div ref={notificationsRef} className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setNotificationsOpen((prev) => !prev);
-                setProfileMenuOpen(false);
-              }}
-              aria-label="Notificaciones"
-              className="relative rounded-xl border border-slate-200 bg-[#F8FAFC] p-2.5 text-[#141B2D] transition-colors hover:border-[#F29D18] hover:text-[#d9880c]"
-            >
-              <BellIcon className="h-5 w-5" />
-              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#F29D18] ring-2 ring-white" />
-            </button>
-
-            {notificationsOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
-                <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="text-xs font-black tracking-wide text-[#141B2D] uppercase">
-                    Notificaciones
-                  </span>
-                  <span className="rounded-full bg-[#F29D18]/15 px-2 py-0.5 text-[11px] font-bold text-[#d9880c]">
-                    2 nuevas
-                  </span>
-                </div>
-                <ul className="space-y-2 text-xs">
-                  <li className="rounded-xl bg-[#F8FAFC] p-2.5 text-slate-600">
-                    <p className="font-bold text-[#141B2D]">
-                      Presupuesto mensual activo
-                    </p>
-                    <p className="mt-0.5 text-slate-500">
-                      Revisa tus límites disponibles antes de registrar gastos.
-                    </p>
-                  </li>
-                  <li className="rounded-xl bg-[#F8FAFC] p-2.5 text-slate-600">
-                    <p className="font-bold text-[#141B2D]">
-                      Resumen listo
-                    </p>
-                    <p className="mt-0.5 text-slate-500">
-                      Tus estadísticas financieras están actualizadas.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-            )}
-          </div>
+        <div className="flex items-center gap-2 sm:gap-3">   
 
           {/* Avatar + Menú Desplegable */}
           <div ref={profileRef} className="relative">
@@ -227,14 +165,6 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
                   >
                     <UserCircleIcon className="h-4 w-4 text-[#47A329]" />
                     Mi perfil
-                  </Link>
-                  <Link
-                    href="/admin/settings"
-                    onClick={() => setProfileMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-[#F8FAFC] hover:text-[#141B2D]"
-                  >
-                    <Cog6ToothIcon className="h-4 w-4 text-[#F29D18]" />
-                    Configuración
                   </Link>
                 </div>
 
