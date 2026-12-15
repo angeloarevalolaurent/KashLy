@@ -100,12 +100,14 @@ export default async function BudgetDetailsPage({
          
             {/* Fila superior: Presupuesto asignado, Total gastado y Disponible */}
             <ExpenseSummaryMetrics
-             
+              expenses={budget.expenses ?? []}
+              budget={budget}
             />
 
             {/* Siguiente bloque: Gastos registrados + Distribución / Última actividad */}
             <ExpensesSection 
              expenses={budget.expenses ?? []}
+             budgetName={budget.name}
             />
           
         

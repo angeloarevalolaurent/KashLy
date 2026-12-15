@@ -1,14 +1,18 @@
-import { Expense } from "@/src/schemas";
+import type { Expense } from "@/src/schemas";
+import ExpenseSidebar from "@/components/expenses/ExpenseSidebar";
+import ExpenseMenu from "@/components/expenses/ExpenseMenu";
 import { formatCurrency, formatDate } from "@/src/utils";
-import {
-  ArrowUpRightIcon,
-  MagnifyingGlassIcon,
-  PencilSquareIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
-import ExpenseMenu from "./ExpenseMenu";
+import { ArrowUpRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
-export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
+interface ExpensesSectionProps {
+  expenses: Expense[];
+  budgetName?: string;
+}
+
+export default function ExpensesSection({
+  expenses,
+  budgetName = "Presupuesto",
+}: ExpensesSectionProps) {
   return (
     <section
       aria-label="Gastos y estadísticas del presupuesto"
@@ -37,8 +41,14 @@ export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
           </div>
         </div>
 
-        {/* Contenedor con scroll interno para listas largas */}
-        <div className="mt-2 max-h-[460px] overflow-y-auto pr-1.5 [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-[#47A329]/50">
+        {/* Contenedor con altura ampliada si hay 1 gasto y scroll interno para listas largas */}
+        <div
+          className={`mt-2 pr-1.5 [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-[#47A329]/50 ${
+            expenses.length === 1
+              ? "min-h-[240px] overflow-visible pb-24"
+              : "max-h-[460px] overflow-y-auto pb-4"
+          }`}
+        >
           <ul className="divide-y divide-slate-100">
             {expenses.map((expense) => (
               <li
@@ -66,9 +76,7 @@ export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
                   </span>
 
                   <div className="flex items-center gap-1">
-                    <ExpenseMenu
-                      expenseId={expense.id}
-                    />
+                    <ExpenseMenu expenseId={expense.id} />
                   </div>
                 </div>
               </li>
@@ -78,92 +86,7 @@ export default function ExpensesSection({ expenses }: { expenses: Expense[] }) {
       </div>
 
       {/* Columna lateral: Distribución del Gasto + Última actividad */}
-      <div className="space-y-6 lg:col-span-5 xl:col-span-4">
-        {/* Distribución del Gasto */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-          <h2 className="text-lg font-black tracking-tight text-[#141B2D]">
-            Distribución del Gasto
-          </h2>
-
-          <div className="mt-6 flex flex-col items-center">
-            <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-[conic-gradient(#47A329_0%_38%,#EAB308_38%_59%,#0D9488_59%_100%)]">
-              <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-center shadow-2xs">
-                <span className="text-[11px] font-bold text-slate-400 uppercase">
-                  Gastado
-                </span>
-                <span className="text-lg font-black text-[#141B2D] tabular-nums">
-                  $385.00
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-6 w-full space-y-2.5 text-xs font-semibold text-slate-600">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#47A329]" />
-                  <span>Pavo y carnes</span>
-                </span>
-                <span className="font-bold text-[#141B2D] tabular-nums">
-                  37.7%
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-                  <span>Bebidas</span>
-                </span>
-                <span className="font-bold text-[#141B2D] tabular-nums">
-                  20.8%
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-teal-600" />
-                  <span>Otros</span>
-                </span>
-                <span className="font-bold text-[#141B2D] tabular-nums">
-                  41.5%
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Última actividad */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-          <h2 className="text-lg font-black tracking-tight text-[#141B2D]">
-            Última actividad
-          </h2>
-
-          <ul className="mt-4 space-y-3 text-sm font-medium text-slate-600">
-            <li className="flex items-center justify-between gap-2">
-              <span>
-                Gasto añadido:{" "}
-                <strong className="font-bold text-[#141B2D]">
-                  Pavo y carnes
-                </strong>
-              </span>
-              <span className="shrink-0 text-xs text-slate-400">
-                Hace 1 día
-              </span>
-            </li>
-
-            <li className="flex items-center justify-between gap-2">
-              <span>
-                Presupuesto editado:{" "}
-                <strong className="font-bold text-[#141B2D]">
-                  Cena Navideña
-                </strong>
-              </span>
-              <span className="shrink-0 text-xs text-slate-400">
-                Hace 3 días
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <ExpenseSidebar expenses={expenses} budgetName={budgetName} />
     </section>
   );
 }
