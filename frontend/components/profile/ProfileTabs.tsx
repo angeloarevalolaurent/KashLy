@@ -1,4 +1,5 @@
 "use client"
+
 import { FingerPrintIcon, UserIcon } from '@heroicons/react/20/solid'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -15,54 +16,63 @@ function classNames(...classes: string[]) {
 export default function ProfileTabs() {
     const router = useRouter()
     const pathname = usePathname()
-    const currentTab = tabs.filter(tab => tab.href === pathname)[0]
-
+    const currentTab =
+        tabs.find((tab) => pathname === tab.href || pathname.startsWith(`${tab.href}/`)) ?? tabs[0]
 
     return (
-        <div className='mb-5'>
+        <div className="mb-6">
+            {/* Selector móvil */}
             <div className="sm:hidden">
                 <label htmlFor="tabs" className="sr-only">
-                    Select a tab
+                    Selecciona una sección del perfil
                 </label>
                 <select
                     id="tabs"
                     name="tabs"
-                    className="block w-full rounded-md border-gray-300 focus:border-purple-800 focus:ring-purple-800"
-                    onChange={ (e: React.ChangeEvent<HTMLSelectElement>) => router.push(e.target.value) }
-                    value={currentTab.href.toString()}
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-bold text-[#141B2D] shadow-2xs transition-all outline-none focus:border-[#47A329] focus:bg-white focus:ring-4 focus:ring-[#47A329]/15"
+                    onChange={(e: React.ChangeEvent<HTMLSelectElement>) => router.push(e.target.value)}
+                    value={currentTab.href}
                 >
                     {tabs.map((tab) => (
-                        <option 
-                        value={tab.href}
-                            key={tab.name}>{tab.name}</option>
+                        <option value={tab.href} key={tab.name}>
+                            {tab.name}
+                        </option>
                     ))}
                 </select>
             </div>
 
+            {/* Pestañas en escritorio */}
             <div className="hidden sm:block">
-                <div className="border-b border-gray-200">
-                    <nav className="-mb-px flex space-x-8" aria-label="Tabs">
-                        {tabs.map((tab) => (
-                            <Link
-                                key={tab.name}
-                                href={tab.href}
-                                className={classNames(
-                                    pathname === tab.href
-                                        ? 'border-purple-800 text-purple-800'
-                                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                                    'group inline-flex items-center border-b-2 py-4 px-1 text-sm font-medium'
-                                )}
-                            >
-                                <tab.icon
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-1.5">
+                    <nav className="grid grid-cols-2 gap-1.5" aria-label="Tabs">
+                        {tabs.map((tab) => {
+                            const isActive = pathname === tab.href || pathname.startsWith(`${tab.href}/`)
+
+                            return (
+                                <Link
+                                    key={tab.name}
+                                    href={tab.href}
+                                    aria-current={isActive ? 'page' : undefined}
                                     className={classNames(
-                                        pathname === tab.href ? 'text-purple-800' : 'text-gray-400 group-hover:text-gray-500',
-                                        '-ml-0.5 mr-2 h-5 w-5'
+                                        isActive
+                                            ? 'bg-white text-[#141B2D] shadow-xs ring-1 ring-slate-200/80'
+                                            : 'text-slate-600 hover:bg-white/60 hover:text-[#141B2D]',
+                                        'group flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition-all'
                                     )}
-                                    aria-hidden="true"
-                                />
-                                 <span>{tab.name}</span>
-                            </Link>
-                        ))}
+                                >
+                                    <tab.icon
+                                        className={classNames(
+                                            isActive
+                                                ? 'text-[#47A329]'
+                                                : 'text-slate-400 group-hover:text-[#47A329]',
+                                            'h-4 w-4 shrink-0 transition-colors'
+                                        )}
+                                        aria-hidden="true"
+                                    />
+                                    <span>{tab.name}</span>
+                                </Link>
+                            )
+                        })}
                     </nav>
                 </div>
             </div>
