@@ -123,4 +123,13 @@ router.post('/check-password',
     AuthController.checkPassword
 )
 
+router.put('/user',
+    authenticate,
+     body('name')
+        .notEmpty().withMessage('El nombre no puede ir vacio'),
+    body('email')
+        .isEmail().withMessage('E-mail no válido'),
+    handleInputError,
+    AuthController.updateUser
+)
 export default router
