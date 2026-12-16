@@ -17,6 +17,12 @@ export default function ChangePasswordForm() {
     })
 
 
+    useEffect(() => {
+        if(state.success) {
+            toast.success(state.success)
+            ref.current?.reset()
+        }
+    }, [state])
   return (
     <form className="space-y-6 text-[#141B2D]" noValidate
         action={dispatch}
