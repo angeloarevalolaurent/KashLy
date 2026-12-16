@@ -3,7 +3,7 @@ import ProfileForm from "@/components/profile/ProfileForm";
 import { verifySession } from "@/src/auth/dal";
 
 export default async function EditProfilePage() {
-  const user = await verifySession()
+  const {user} = await verifySession()
   return (
     <section className="mx-auto max-w-4xl space-y-6 py-2">
       {/* Encabezado de sección */}

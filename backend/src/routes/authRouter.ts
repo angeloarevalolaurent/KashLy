@@ -125,10 +125,15 @@ router.post('/check-password',
 
 router.put('/user',
     authenticate,
-     body('name')
+    body('name')
         .notEmpty().withMessage('El nombre no puede ir vacio'),
     body('email')
+        .optional({ values: 'falsy' })
         .isEmail().withMessage('E-mail no válido'),
+    body('phone')
+        .optional({ values: 'falsy' })
+        .matches(/^\+[1-9]\d{7,14}$/)
+        .withMessage('Teléfono no válido. Usa formato internacional (ej. +51987654321)'),
     handleInputError,
     AuthController.updateUser
 )

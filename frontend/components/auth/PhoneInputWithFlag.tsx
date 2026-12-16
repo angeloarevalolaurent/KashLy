@@ -5,7 +5,6 @@ import ErrorMessage from "../ui/ErrorMessage"
 import {
     COUNTRY_CODES,
     CountryCodeItem,
-    DEFAULT_COUNTRY,
     getCountryFlagUrl
 } from "@/src/data/countryCodes"
 
@@ -24,7 +23,7 @@ export default function PhoneInputWithFlag({
     onCountryChange,
     localPhone,
     onLocalPhoneChange,
-    inputClassName
+    inputClassName,
 }: PhoneInputWithFlagProps) {
     const [isOpen, setIsOpen] = useState(false)
     const [search, setSearch] = useState('')
@@ -57,7 +56,7 @@ export default function PhoneInputWithFlag({
     return (
         <div className="flex flex-col gap-2" ref={containerRef}>
             <label
-                className="font-bold text-lg text-[#141B2D]"
+                className="text-sm font-extrabold tracking-wide text-[#141B2D]"
                 htmlFor="phone_local"
             >
                 Teléfono (WhatsApp)
@@ -81,7 +80,7 @@ export default function PhoneInputWithFlag({
                     <span className="text-xs text-slate-500">▾</span>
                 </button>
 
-                {/* Input para el número local */}
+                {/* Input controlado para el número local */}
                 <input
                     id="phone_local"
                     type="tel"

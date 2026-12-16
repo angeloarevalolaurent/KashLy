@@ -1,46 +1,79 @@
 "use client"
 
-import { useState } from "react"
+import { User } from "@/src/schemas"
+import { useFormState } from "react-dom"
+import { useEffect, useMemo, useState } from "react"
+import { toast } from "react-toastify"
 import PhoneInputWithFlag from "@/components/auth/PhoneInputWithFlag"
-import { CountryCodeItem, DEFAULT_COUNTRY } from "@/src/data/countryCodes"
+import {
+  COUNTRY_CODES,
+  CountryCodeItem,
+  DEFAULT_COUNTRY,
+} from "@/src/data/countryCodes"
+import { updateProfile } from "@/action/update-profile-action"
+import ErrorMessage from "../ui/ErrorMessage"
 
 type ContactChannel = "phone" | "email"
-
-type ProfileUser = {
-  name?: string
-  email?: string | null
-  phone?: string | null
-}
-
-type ProfileFormProps = {
-  user?: ProfileUser
-}
 
 const inputClassName =
   "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-sm font-medium text-[#141B2D] placeholder:text-slate-400 transition-all outline-none focus:border-[#47A329] focus:bg-white focus:ring-4 focus:ring-[#47A329]/15"
 
-export default function ProfileForm({ user }: ProfileFormProps) {
-  const initialChannel: ContactChannel =
-    !user?.phone && user?.email ? "email" : "phone"
-
-  const [channel, setChannel] = useState<ContactChannel>(initialChannel)
-  const [selectedCountry, setSelectedCountry] =
-    useState<CountryCodeItem>(DEFAULT_COUNTRY)
-  const [localPhone, setLocalPhone] = useState("")
-
-  const handleSelectChannel = (nextChannel: ContactChannel) => {
-    setChannel(nextChannel)
-    if (nextChannel === "email") {
-      setLocalPhone("")
-    }
-    requestAnimationFrame(() => {
-      const targetId = nextChannel === "phone" ? "phone_local" : "email"
-      document.getElementById(targetId)?.focus()
-    })
+function parsePhoneNumber(fullPhone?: string | null): {
+  country: CountryCodeItem
+  localNumber: string
+} {
+  if (!fullPhone) {
+    return { country: DEFAULT_COUNTRY, localNumber: "" }
   }
 
+  const cleaned = fullPhone.replace(/[\s()-]/g, "").trim()
+
+  // Ordenamos por longitud de dialCode descendente para evitar falsos matchs (ej. +1 vs +51)
+  const sortedCountries = [...COUNTRY_CODES].sort(
+    (a, b) => b.dialCode.length - a.dialCode.length
+  )
+
+  const matchedCountry = sortedCountries.find((c) =>
+    cleaned.startsWith(c.dialCode)
+  )
+
+  if (matchedCountry) {
+    return {
+      country: matchedCountry,
+      localNumber: cleaned.slice(matchedCountry.dialCode.length),
+    }
+  }
+
+  return {
+    country: DEFAULT_COUNTRY,
+    localNumber: cleaned.startsWith("+") ? cleaned : cleaned,
+  }
+}
+
+export default function ProfileForm({ user }: { user: User }) {
+  const parsedPhone = useMemo(() => parsePhoneNumber(user?.phone), [user?.phone])
+
+  // Si el usuario tiene teléfono, solo muestra teléfono; si no, solo email
+  const channel: ContactChannel = user?.phone ? "phone" : "email"
+
+  const [selectedCountry, setSelectedCountry] = useState<CountryCodeItem>(
+    parsedPhone.country
+  )
+  const [localPhone, setLocalPhone] = useState<string>(parsedPhone.localNumber)
+
+  const [state, dispatch] = useFormState(updateProfile, {
+    errors: {},
+    success: "",
+  })
+
+  useEffect(() => {
+    if (state.success) {
+      toast.success(state.success)
+    }
+  }, [state])
+
   return (
-    <form className="space-y-6 text-[#141B2D]" noValidate>
+    <form className="space-y-6 text-[#141B2D]" noValidate action={dispatch}>
       <input type="hidden" name="channel" value={channel} />
 
       {/* Nombre */}
@@ -59,51 +92,15 @@ export default function ProfileForm({ user }: ProfileFormProps) {
           placeholder="Tu Nombre"
           className={inputClassName}
         />
-      </div>
-
-      {/* Selector entre Teléfono / WhatsApp (por defecto) y Email */}
-      <div className="space-y-2">
-        <span className="block text-sm font-extrabold tracking-wide text-[#141B2D]">
-          Método de contacto principal
-        </span>
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-100 p-1">
-          <button
-            type="button"
-            onClick={() => handleSelectChannel("phone")}
-            className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-bold transition-all ${
-              channel === "phone"
-                ? "border border-slate-200/80 bg-white text-[#141B2D] shadow-2xs"
-                : "text-slate-500 hover:text-[#141B2D]"
-            }`}
-          >
-            Teléfono / WhatsApp
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectChannel("email")}
-            className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-bold transition-all ${
-              channel === "email"
-                ? "border border-slate-200/80 bg-white text-[#141B2D] shadow-2xs"
-                : "text-slate-500 hover:text-[#141B2D]"
-            }`}
-          >
-            Correo electrónico
-          </button>
-        </div>
-
-        {(user?.phone || user?.email) && (
-          <p className="text-xs font-medium text-slate-500">
-            Registrado actualmente:{" "}
-            <span className="font-bold text-[#141B2D]">
-              {user.phone || user.email}
-            </span>
-          </p>
+        {state.errors.name?.[0] && (
+          <ErrorMessage>{state.errors.name[0]}</ErrorMessage>
         )}
       </div>
 
-      {/* Campo según el método seleccionado */}
+      {/* Solo el campo correspondiente al método de registro del usuario */}
       {channel === "phone" ? (
         <PhoneInputWithFlag
+          error={state.errors.phone?.[0]}
           selectedCountry={selectedCountry}
           onCountryChange={setSelectedCountry}
           localPhone={localPhone}
@@ -126,6 +123,9 @@ export default function ProfileForm({ user }: ProfileFormProps) {
             placeholder="Tu Email"
             className={inputClassName}
           />
+          {state.errors.email?.[0] && (
+            <ErrorMessage>{state.errors.email[0]}</ErrorMessage>
+          )}
         </div>
       )}
 

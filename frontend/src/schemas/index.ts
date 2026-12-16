@@ -260,11 +260,34 @@ export const UpdatePasswordSchema = z.object({
         path: ["password_confirmation"]
 });
 
+export const ProfileFormSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, { message: "Tu Nombre no puede ir vacio" }),
+    channel: z.enum(["phone", "email"]).optional(),
+    email: z
+      .string()
+      .trim()
+      .email({ message: "Email no válido" })
+      .optional()
+      .or(z.literal("")),
+    phone: z
+      .string()
+      .trim()
+      .regex(e164PhoneRegex, {
+        message: "Teléfono no válido. Usa formato internacional (ej. +51987654321)",
+      })
+      .optional()
+      .or(z.literal("")),
+  })
 
 export const ErrorResponseSchema = z.object({
         error: z.string()
 })
 export const SuccessSchema = z.string().min(1, {message: 'Válor no válido'})
 
+export type Profile = z.infer<typeof ProfileFormSchema>
 export type Expense = z.infer<typeof ExpenseAPIResponseSchema>
 export type DraftExpense = z.infer<typeof DraftExpenseSchema>

@@ -286,23 +286,56 @@ export class AuthController {
     }
 
      static updateUser = async (req: Request, res: Response) => {
+    const { name, email, phone } = req.body
 
-        const { name, email} = req.body
+    const normalizedEmail =
+        typeof email === 'string' && email.trim()
+            ? email.toLowerCase().trim()
+            : null
 
-        try {
-            const existingUser = await User.findOne({where: {email}})
+    const normalizedPhone =
+        typeof phone === 'string' && phone.trim()
+            ? phone.replace(/[\s()-]/g, '').trim()
+            : null
 
-            if(existingUser && existingUser.id !== req.user.id) {
-                const error = new Error('Ese email ya está registrado por otro usuario')
-                return res.status(409).json({error : error.message})
-            }
-
-            await User.update({email, name}, {
-                where: { id : req.user.id }
+    try {
+        if (normalizedEmail) {
+            const existingEmailUser = await User.findOne({
+                where: { email: normalizedEmail },
             })
-            res.json('Perfil actualizado correctamente')
-        } catch (error) {
-            res.status(500).json('Hubo un error')
+
+            if (existingEmailUser && existingEmailUser.id !== req.user.id) {
+                const error = new Error('Ese email ya está registrado por otro usuario')
+                return res.status(409).json({ error: error.message })
+            }
         }
+
+        if (normalizedPhone) {
+            const existingPhoneUser = await User.findOne({
+                where: { phone: normalizedPhone },
+            })
+
+            if (existingPhoneUser && existingPhoneUser.id !== req.user.id) {
+                const error = new Error('Ese número de teléfono ya está registrado por otro usuario')
+                return res.status(409).json({ error: error.message })
+            }
+        }
+
+        await User.update(
+            {
+                name: typeof name === 'string' ? name.trim() : name,
+                email: normalizedEmail,
+                phone: normalizedPhone,
+            },
+            {
+                where: { id: req.user.id },
+            }
+        )
+
+        res.json('Perfil actualizado correctamente')
+    } catch (error) {
+        console.error('Error en updateUser:', error)
+        res.status(500).json({ error: 'Hubo un error' })
     }
+}
 }
