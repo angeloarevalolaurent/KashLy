@@ -16,12 +16,6 @@ Construida con **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Her
 
 ---
 
-## 🎥 Demo y evidencias para revisión
-
-* **Aplicación desplegada:** `[Agregar URL de Netlify / Vercel]`
-* **Video recorrido (1–2 min):** `[Agregar enlace a video mostrando login, dashboard y presupuestos]`
-* **Capturas recomendadas:** `Home`, `Admin Dashboard`, `Presupuestos por categoría` y `Ajustes de perfil`.
-
 > **Nota sobre entornos gratuitos:** si el backend o la base de datos en planes gratuitos estuvo inactiva o alcanzó su límite/vencimiento, la primera petición puede demorar en despertar o requerir reactivación/nueva instancia. En esos casos, el video recorrido y la ejecución local permiten revisar el proyecto sin interrupciones.
 
 ---
