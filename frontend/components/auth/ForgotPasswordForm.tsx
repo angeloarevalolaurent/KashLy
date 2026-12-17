@@ -35,7 +35,7 @@ export default function ForgotPasswordForm() {
             toast.success(state.success)
             router.push('/auth/new-password')
         }
-    }, [state])
+    }, [state, router])
 
     const handleSelectChannel = (nextChannel: ContactChannel) => {
         setChannel(nextChannel)

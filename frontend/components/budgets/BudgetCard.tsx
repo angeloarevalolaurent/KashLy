@@ -3,6 +3,7 @@ import { categories } from "@/src/data/categories";
 import { formatCurrency, formatDate } from "@/src/utils";
 import type { Budget } from "@/src/schemas";
 import BudgetMenu from "@/components/budgets/ BudgetMenu";
+import Image from "next/image";
 
 interface BudgetCardProps {
   budget: Budget;
@@ -20,7 +21,7 @@ export default function BudgetCard({ budget }: BudgetCardProps) {
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3 py-1 text-xs font-bold text-[#15803D]">
             {infoCategory && (
-              <img
+              <Image
                 src={`/icons/icono_${infoCategory.icon}.svg`}
                 alt={infoCategory.name}
                 className="h-3.5 w-3.5 object-contain"

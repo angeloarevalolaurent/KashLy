@@ -21,7 +21,7 @@ export default function CreateBudgetForm() {
             toast.success(state.success)
             router.push('/admin/budgets')
         }
-    },[state])
+    },[state, router])
 
 
   return (

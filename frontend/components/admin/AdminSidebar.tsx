@@ -6,14 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   HomeIcon,
   WalletIcon,
-  ReceiptPercentIcon,
-  ChartBarIcon,
-  ClockIcon,
-  BellAlertIcon,
-  FlagIcon,
-  DocumentTextIcon,
   UserIcon,
-  Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -79,7 +72,6 @@ interface AdminSidebarProps {
 export default function AdminSidebar({
   mobileOpen,
   onCloseMobileMenu,
-  user,
 }: AdminSidebarProps) {
   const pathname = usePathname();
 

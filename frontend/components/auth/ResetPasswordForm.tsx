@@ -24,7 +24,7 @@ export default function ResetPasswordForm({token}: {token: string}) {
            toast.success(state.success)
            router.push('/auth/login')
         }
-    },[state])
+    },[state, router])
 
   return (
     <form

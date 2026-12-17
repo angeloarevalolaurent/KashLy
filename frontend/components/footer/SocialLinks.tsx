@@ -1,4 +1,4 @@
-import { EnvelopeIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
+import { GlobeAltIcon } from "@heroicons/react/24/outline";
 
 interface SocialLinksProps {
   linkedinUrl?: string;

@@ -27,7 +27,7 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
             toast.success(state.success)
             router.push('/admin/budgets')
         }
-    },[state])
+    },[state, router])
 
     return (
     <form className="space-y-6" noValidate action={dispatch}>

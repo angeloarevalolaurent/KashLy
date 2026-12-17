@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PlusIcon } from "@heroicons/react/24/outline";
+
 import ExpenseSummaryMetrics from "@/components/expenses/ExpenseSummaryMetrics"
 import { categories } from "@/src/data/categories";
 import { getBudget } from "@/src/services/budgets";
@@ -8,8 +8,9 @@ import { formatCurrency } from "@/src/utils";
 import AddExpenseButton from "@/components/expenses/AddExpenseButton";
 import ModalContainer from "@/components/ui/ModalContainer";
 import ExpensesSection from "@/components/expenses/ExpensesSection";
-import EmptyBudgetsSkeleton from "@/components/budgets/EmptyBudgetsSkeleton";
+
 import DetailsSkeleton from "@/components/expenses/DetailsSkeleton";
+import Image from "next/image";
 
 interface BudgetDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -61,7 +62,7 @@ export default async function BudgetDetailsPage({
 
             {matchedCategory && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
-                <img
+                <Image
                   src={`/icons/icono_${matchedCategory.icon}.svg`}
                   alt={matchedCategory.name}
                   className="h-3.5 w-3.5 object-contain"

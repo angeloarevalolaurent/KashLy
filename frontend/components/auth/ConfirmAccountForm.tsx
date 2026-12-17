@@ -22,7 +22,7 @@ export const ConfirmAccountForm = () => {
         if (isComplete) {
             dispatch()
         }
-    },[isComplete])
+    },[isComplete, dispatch])
 
     useEffect(()=>{
         if (state.errors) {
@@ -34,7 +34,7 @@ export const ConfirmAccountForm = () => {
             toast.success(state.success)
             router.push('/auth/login')
         }
-    }, [state])
+    }, [state,dispatch, router])
     
     const handleChange = (token: string) =>{
         setIsComplete(false)

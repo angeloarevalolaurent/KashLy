@@ -13,7 +13,8 @@ Aplicación web de gestión financiera personal enfocada en la organización de 
 
 * **Demo en vivo:** `[Agregar enlace de despliegue]`
 * **Video recorrido (1–2 min):** `[Agregar enlace a YouTube / Loom / drive]`
-* **Capturas clave:** ![Presupuesto de KashLy](./frontend/public/budgets.png) 
+* **Capturas clave: **![Login](./frontend//public/login.png) 
+* ![Presupuesto de KashLy](./frontend/public/budgets.png) 
 * **![Gastos](./frontend//public/expense.png) 
 
 > **Nota sobre entornos gratuitos:** si la instancia o base de datos gratuita estuvo inactiva o venció su periodo de prueba, la demo en vivo puede tardar en despertar o requerir reactivación/nueva base de datos. En ese caso, puedes revisar el video recorrido, las capturas o ejecutar el proyecto en local siguiendo los pasos de abajo.

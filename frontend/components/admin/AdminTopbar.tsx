@@ -31,12 +31,8 @@ interface AdminTopbarProps {
 
 export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
   const pathname = usePathname();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-
   const profileRef = useRef<HTMLDivElement>(null);
-  const notificationsRef = useRef<HTMLDivElement>(null);
 
   const currentSection =
     routeLabels[pathname] ??
@@ -53,12 +49,6 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
         !profileRef.current.contains(event.target as Node)
       ) {
         setProfileMenuOpen(false);
-      }
-      if (
-        notificationsRef.current &&
-        !notificationsRef.current.contains(event.target as Node)
-      ) {
-        setNotificationsOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -125,7 +115,6 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
               type="button"
               onClick={() => {
                 setProfileMenuOpen((prev) => !prev);
-                setNotificationsOpen(false);
               }}
               className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] py-1.5 pr-3 pl-1.5 text-left transition-colors hover:border-[#47A329] hover:bg-white"
             >

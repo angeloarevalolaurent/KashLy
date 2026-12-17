@@ -5,7 +5,7 @@ import { DialogTitle } from "@headlessui/react"
 import { useFormState } from "react-dom"
 import { deleteBudget } from "@/action/delete-budget-action"
 import ErrorMessage from "../ui/ErrorMessage"
-import { useEffect } from "react"
+import { useCallback, useEffect } from "react"
 import { toast } from "react-toastify"
 
 
@@ -14,12 +14,14 @@ export default function ConfirmPasswordForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const deleteBudgetId = +searchParams.get('deleteBudgetId')!
-  const closeModal = () => {
-    const hideModal = new URLSearchParams(searchParams.toString())
-    hideModal.delete("deleteBudgetId")
-    const query = hideModal.toString()
-    router.replace(query ? `${pathname}?${query}` : pathname)
-  }
+
+const closeModal = useCallback(() => {
+  const hideModal = new URLSearchParams(searchParams.toString());
+  hideModal.delete("deleteBudgetId");
+  const query = hideModal.toString();
+  router.replace(query ? `${pathname}?${query}` : pathname);
+}, [searchParams, pathname, router]);
+
 
   const deleteBudgetWithPassword = deleteBudget.bind(null, deleteBudgetId)
 

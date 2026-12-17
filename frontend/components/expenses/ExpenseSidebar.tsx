@@ -1,5 +1,4 @@
 import type { Expense } from "@/src/schemas";
-import { getBudget } from "@/src/services/budgets";
 import { formatCurrency, formatDate } from "@/src/utils";
 
 interface BudgetExpenseSidebarProps {
