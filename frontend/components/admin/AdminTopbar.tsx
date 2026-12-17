@@ -4,12 +4,9 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  MagnifyingGlassIcon,
-  BellIcon,
   ChevronRightIcon,
   ChevronDownIcon,
   UserCircleIcon,
-  Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   Bars3Icon,
 } from "@heroicons/react/24/outline";
@@ -159,7 +156,7 @@ export default function AdminTopbar({onOpenMobileMenu,user}: AdminTopbarProps) {
 
                 <div className="mt-1 space-y-1">
                   <Link
-                    href="/admin/profile"
+                    href="/admin/profile/settings"
                     onClick={() => setProfileMenuOpen(false)}
                     className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-[#F8FAFC] hover:text-[#141B2D]"
                   >
