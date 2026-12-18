@@ -22,6 +22,3 @@ export const COUNTRY_CODES: CountryCodeItem[] = [
 
 export const DEFAULT_COUNTRY = COUNTRY_CODES[0] // Perú (+51)
 
-export function getCountryFlagUrl(iso: string, size: 'w20' | 'w40' = 'w20'): string {
-    return `https://flagcdn.com/${size}/${iso.toLowerCase()}.png`
-}

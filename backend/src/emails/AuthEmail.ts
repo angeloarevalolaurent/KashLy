@@ -16,6 +16,7 @@ export class AuthEmail {
             text: 'CashTackr- Confirma tu cuenta',
             html: `<p>Hola  ${user.name}, has creado tu cuenta en CashTackr  </p>
                     <p>Visita el siguiente enlace: </p>
+                     <a href="${process.env.FRONTEND_URL}/auth/confirm-account" >Confirmar Cuenta</a>
                     <p>ingresa el codigo: <b>${user.token}</b> </p>
             `
         })
@@ -29,6 +30,7 @@ export class AuthEmail {
             subject: 'CashTackr - Reestablecer Password',
             html: `<p>Hola  ${user.name}, has solicitado reestablecer tu password  </p>
                     <p>Visita el siguiente enlace: </p>
+                    <a href="${process.env.FRONTEND_URL}/auth/new-password">Reestablecer Password</a>
                     <p>ingresa el codigo: <b>${user.token}</b> </p>
             `
         })

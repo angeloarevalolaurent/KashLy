@@ -4,10 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ErrorMessage from "../ui/ErrorMessage"
 import {
     COUNTRY_CODES,
-    CountryCodeItem,
-    getCountryFlagUrl
+    CountryCodeItem
 } from "@/src/data/countryCodes"
-import Image from "next/image"
+
 
 type PhoneInputWithFlagProps = {
     error?: string
@@ -72,11 +71,7 @@ export default function PhoneInputWithFlag({
                     aria-label="Seleccionar código de país"
                     className="flex items-center gap-2 bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 focus:border-[#47A329] focus:ring-4 focus:ring-[#47A329]/15 outline-none transition-all px-3.5 py-3.5 rounded-xl text-[#141B2D] font-bold cursor-pointer shrink-0"
                 >
-                    <Image
-                        src={getCountryFlagUrl(selectedCountry.iso, 'w20')}
-                        alt={`Bandera de ${selectedCountry.name}`}
-                        className="w-5 h-3.5 object-cover rounded-[2px] border border-slate-200"
-                    />
+                   
                     <span>{selectedCountry.dialCode}</span>
                     <span className="text-xs text-slate-500">▾</span>
                 </button>
@@ -128,11 +123,7 @@ export default function PhoneInputWithFlag({
                                                 }`}
                                             >
                                                 <span className="flex items-center gap-2.5">
-                                                    <Image
-                                                        src={getCountryFlagUrl(country.iso, 'w20')}
-                                                        alt={`Bandera de ${country.name}`}
-                                                        className="w-5 h-3.5 object-cover rounded-[2px] border border-slate-200"
-                                                    />
+                                                
                                                     <span>{country.name}</span>
                                                 </span>
                                                 <span className="font-semibold text-slate-600">
