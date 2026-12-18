@@ -53,16 +53,12 @@ export async function registerAccount (prevState:prevStateProps, formData: FormD
         })
     }))
     
-    const responseText = await req.text()
-
-console.log('API URL:', url)
-console.log('STATUS:', req.status)
-console.log('CONTENT TYPE:', req.headers.get('content-type'))
-console.log('RESPONSE:', responseText)
+    const json = await req.json()
+  
     
     //TODO: Manejo de errores del backend
     if (!req.ok) {
-      const parsedError = ErrorResponseSchema.safeParse(responseText);
+      const parsedError = ErrorResponseSchema.safeParse(json);
       return {
         errors: {
           general: parsedError.data?.error
@@ -73,7 +69,7 @@ console.log('RESPONSE:', responseText)
     }
    
     //TODO: Respuesta exitosa
-    const success = SuccessSchema.parse(responseText)
+    const success = SuccessSchema.parse(json)
     return{
         errors:{},
         success
