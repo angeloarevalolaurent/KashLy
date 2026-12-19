@@ -24,7 +24,7 @@ export default function EditExpenseForm({ closeModal }: { closeModal: () => void
   })
   
   useEffect(()=>{
-    const url = `/api/budgets/${budgetId}/expenses/${expenseId}`
+    const url = `/admin/api/budgets/${budgetId}/expenses/${expenseId}`
     fetch(url)
       .then(res => res.json())
       .then(data => setExpense(data))
